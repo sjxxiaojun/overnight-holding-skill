@@ -1,61 +1,72 @@
-# 隔夜持股 (Overnight Holding) · Alpha V3 Shield 架构
+# 隔夜持股 V4 · 时点研究与执行验证
 
-这是一个专为 A 股短线交易打造的自动化量化研判与尾盘潜伏引擎。核心目标是在每日尾盘（14:30 前后）对核心主题标的池进行全维度量价形态扫描与大盘风控，挑选出次日开盘具备高概率冲高（>2% 溢价兑现空间）的优质标的。
+面向沪深 A 股的一套尾盘选股、次日退出的离线研究引擎。V4 P0 优先修复数据完整性、交易时序、风险约束、历史账本和结果可复现性。保留 V3 的相对强度与板块趋势作为研究基线，尚无证据证明新版本能够取得稳定实盘收益。
 
----
+原 V3 冻结在 [208d1b4](https://github.com/sjxxiaojun/overnight-holding-skill/tree/208d1b416ccc15d41d0233c644a8cfb5971f3598)。V4 不调用原有日线扫描程序，也不自动覆盖旧 `state.json`。
 
-## 🌟 核心架构升级 (Alpha V3 Shield)
+## 安装与验证
 
-针对弱市、缩量轮动与单边下杀行情，引擎深度集成了四大防御与进攻杀手锏：
-
-1. **大盘双破位熔断机制 (Circuit Breaker)**：
-   - 每日开盘前首先检测大盘基准指标：当上证指数收盘同时跌破 5 日线与 10 日线，且近 3 日动量呈下行破位走势时，系统强制触发全天 100% 空仓熔断，杜绝单边下杀日的系统性回撤。
-2. **动态板块超额收益扫描与主线抱团 (Sector Relative Momentum)**：
-   - 实时计算 10 大核心赛道近 5 日相对大盘超额收益排名；
-   - 严格封杀并剔除失血严重、资金退潮的落后板块；
-   - 允许资金共识最高的领涨主线（如 CPO / PCB 等）配置至多 2 只标的，彻底解决弱市中机械分散到失血板块的弊端。
-3. **底底抬高硬过滤 (Higher Lows Streak)**：
-   - 强制要求当日最低价不破昨日低点（`Low >= Yesterday Low`），仅在主力真金白银护盘、底部逐级抬高的形态中精选，拒绝半山腰接下坠飞刀。
-4. **相对大盘强势与 5 日线支撑 (RS5 & Close >= MA5)**：
-   - 个股近 5 日走势必须强于大盘（`RS5 >= 0.005`），且收盘价站稳 5 日均线，拒绝阴跌中继的弱势标的。
-5. **出镜冷却衰减机制 (Cooling Penalty)**：
-   - T-1 扣 20 分，T-2 扣 10 分，杜绝同一只票连续多日无脑霸榜，保持选股池动态换血。
-
----
-
-## 🚀 快速开始
-
-### 1. 运行环境
-- Python 3.9+
-- 依赖项：`baostock`, `pandas`, `numpy`
+Python 3.12。
 
 ```bash
-pip install baostock pandas numpy
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python overnight_engine.py --help
 ```
 
-### 2. 执行引擎
+## 使用方法
+
+从经过审计的供应商数据准备本地 `market_data/strict/`，格式见下节。默认只读研究，不接入实际券商委托。
+
 ```bash
-# 自动抓取最新交易日并执行扫描
-python overnight_engine.py
+# 某一真实交易日 14:30 的候选与风控报告
+python overnight_engine.py scan --data market_data/strict --date 2026-08-03
 
-# 指定日期回测/复盘
-python overnight_engine.py --date 2026-09-18
+# 历史时点重放，包含下一交易日退出。末日仅清仓
+python overnight_engine.py replay --data market_data/strict --start 2026-07-01 --end 2026-08-06
 
-# 重置参数至默认状态
-python overnight_engine.py --reset
+# 保存可重现的独立研究账本
+python overnight_engine.py replay --data market_data/strict --start 2026-07-01 --end 2026-08-06 --ledger runs/research.sqlite3 --run-id trial-001
+
+# 隔离导入旧文件，仅保存原始历史证据
+python overnight_engine.py import-legacy --ledger runs/research.sqlite3 --file state.json
 ```
 
----
+如需冻结当天的本地纸面信号，可在当日上海时间 14:30 后至 14:35 前使用 `scan --publish --ledger runs/published.sqlite3`（完整记录信息可用时间是必需条件）。核验命令 `verify --data market_data/strict --date <信号日> --ledger runs/published.sqlite3` 使用冻结的原始信号与下一交易日，不重新选股。
 
-## 📊 引擎输出与交互规范
+候选与交易结果使用 JSON 返回。选股参数和执行参数可以分别通过 `--config`、`--execution` 传入 JSON。所有阈值均应先固定并在独立样本检验。禁止直接将回放结果当作当时发布的信号。
 
-引擎执行后输出结构清晰的 Markdown 研报，包含：
-1. **历史验证结果**：核验前一交易日推荐标的在今日的真实冲高情况（次日最高价是否达成 >2% 溢价）。
-2. **大盘风控与板块雷达**：检测是否触发熔断空仓，输出当日领涨主线与严重失血避坑方向。
-3. **今日尾盘潜伏名单**：精选标的名称、代码、信号价、评分、仓位及触发区间，并配套生成操盘计划。
-4. **严禁抄底避坑名单**：列出形态破位或板块失血的高危标的。
+## 数据接口
 
----
+目录包含以下 CSV。金额单位人民币元、价格为原始未复权成交价、成交量单位股；表中的时间采用上海时间 UTC+8。
 
-## 🔒 隐私与脱敏说明
-- 引擎所有状态与交易记录均保存在本地 `state.json`，已加入 `.gitignore` 严格脱敏隔离，不包含任何账户敏感凭证或私有网络资产。
+| 文件 | 必要字段与口径 |
+|---|---|
+| `calendar.csv` | `date`，已核实的连续交易日序列，包含热身窗口及下一交易日 |
+| `master.csv` | `date,symbol,name,board,sector,status,risk,verified,adj_factor,limit_up,limit_down`，每日开盘前已知的候选证券主数据，真实风险状态及原始价格限制 |
+| `daily.csv` | `date,symbol,open,high,low,close,volume,amount,adj_factor`，完整历史日线，每日已知累计复权因子 |
+| `minutes.csv` | `timestamp,symbol,open,high,low,close,volume,amount`，一分钟原始行情，以分钟结束为时间戳，9:31–11:30、13:01–15:00 |
+
+证券代码规范如 `600000.XSHG` 和 `000001.XSHE`。上证指数 `000001.XSHG` 为基准，需提供独立的日线与分钟线。主数据仅包含候选股票，不能把指数当股票。
+
+`board` 使用 `MAIN`、`STAR`、`CHINEXT`；`status` 使用 `TRADING`、`SUSPENDED`、`DELISTED`；`risk` 使用 `NORMAL`、`ST`、`DELISTING`。`verified=1` 是数据供应方对历史证券身份的确认，禁止拿当日股票列表伪造历史验证。未知限价或无价格涨跌幅限制的交易日暂不进入严格模拟。
+
+主数据、日线、分钟线支持 `available_at` 标记实际信息可用时间。缺少记录可用时间时只允许研究预览或回放，结果明确区分实际记录、部分记录和分钟末可用的假设。严格模式在决策时仅聚合已完成、可用的分钟线，指标计算使用往期日线，交易撮合保持原始价格。
+
+## 模型与执行协议
+
+- 14:30 决策，使用当时已知的指数、板块、个股价格和成交额。成交额下限、均线距离、振幅及收益阈值真实生效。
+- 默认要求候选数据完整。指数异常或覆盖不足时阻断，不能当作市场主动空仓。
+- 同板块上限是硬约束。保留至多五个候选，允许零个；同分按相对强度和证券代码稳定排序。
+- 14:35 尝试买入，使用之后一分钟线的开盘参考价和保守价格、资金与成交量约束；次一交易日卖出。退出模式有开盘退出和止盈、止损及限时退出。具体费用、滑点与参与率均为可调的模拟假设。
+- 不可成交、数据缺失与未清仓单独报告，完整结果才计算全区间净收益和回撤。
+
+详见 [V4 P0 研究协议](docs/V4-P0.md)、[验收记录](docs/QA.md)、[行情来源和局限](docs/DATA_ACCESS.md)。
+
+## 风险与数据隐私
+
+全部结果属于研究和模拟。分钟 OHLC 无法重建委托排队、精确盘中顺序和真实成交。没有独立样本结果前，不应将候选评分解释为盈利概率。
+
+用户私人交易数据、账本、原始行情和本地研究输出不提交到 Git。旧公开站仍是历史版本，不能把旧 JS 策略产生的信号当作 V4。
