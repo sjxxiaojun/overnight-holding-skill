@@ -22,3 +22,17 @@ experiments/data/kline_cache/
 # IDE & OS
 .idea/
 .vscode/
+
+# V4 research and private market data
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+market_data/
+datasets/
+research_output/
+results/
+runs/
+data/

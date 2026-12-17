@@ -1,0 +1,184 @@
+{
+  "mode": "exploratory_only",
+  "universe_size": 120,
+  "benchmark": "510210.XSHG",
+  "config": {
+    "min_turnover": 250000000.0,
+    "max_dist_ma10": 0.055,
+    "max_amplitude": 0.095,
+    "min_drop_5d": -0.12,
+    "min_change": -0.03,
+    "max_change": 0.065,
+    "min_rs5": 0.005,
+    "breaker_ret3": -0.005,
+    "sector_lead": -0.015,
+    "sector_floor": -0.03,
+    "min_score": 50,
+    "max_picks": 5,
+    "leader_cap": 2,
+    "other_cap": 1,
+    "weight": 0.08,
+    "min_coverage": 0.9
+  },
+  "config_hash": "eeb11a17d25e42e2a17430b0c51e028f95343057ebf46a84546fd0ed7315b367",
+  "execution": {
+    "initial_cash": 100000,
+    "commission": 0.0003,
+    "min_commission": 5,
+    "sell_tax": 0.0005,
+    "participation": 0.05,
+    "signal_last_label": "14:29",
+    "entry_label": "14:36",
+    "exit_label": "09:35"
+  },
+  "manifest_sha256": "7caedae27d95b6dfa7860716f7160f9d531a3614c9f074643ba2b77169e86793",
+  "roster_sha256": "4f3b08425a34cb1bbc0a6f7075060e6f4303005b58d3763ec3b1e6904c300d2c",
+  "warmup_start": "2024-11-01",
+  "data_check": {
+    "matched_stock_days": 50944,
+    "close_mismatch": 0,
+    "amount_diff_over_1pct": 0,
+    "source_no_bar_days": {
+      "confirmed_suspension": 9
+    }
+  },
+  "periods": {
+    "2025": {
+      "start": "2025-01-02",
+      "last_signal": "2025-12-30",
+      "end": "2025-12-31",
+      "status": {
+        "RISK_OFF": 45,
+        "SIGNAL": 196,
+        "NO_SETUP": 1
+      },
+      "sessions": 243,
+      "picks": 896,
+      "min_coverage": 0.95,
+      "mean_coverage": 0.981961131560062,
+      "signals_sha256": "e0346e1143e94e3980f25c7c8eb68eb274151f755d5206ae99cd22a4af86c9bf",
+      "scenarios": [
+        {
+          "slippage_bps": 5,
+          "no_fill": {
+            "lot_budget": 246,
+            "trigger": 22
+          },
+          "delayed_sells": {
+            "near_lower_limit_or_reference_missing": 1
+          },
+          "closed": 628,
+          "unresolved": 0,
+          "invested_nights": 193,
+          "corporate_action_proxy_count": 4,
+          "trade_win_rate": 0.3678343949044586,
+          "mean_trade_return": -0.0023985720638254396,
+          "total_fees_cny": 8217.24,
+          "net_return": -0.0954096000000001,
+          "max_drawdown": 0.10559596247992764,
+          "same_notional_etf_gross_return": -0.004597690398344949,
+          "next_day_high_over_2pct": {
+            "hits": 252,
+            "observed": 628,
+            "unavailable": 0
+          },
+          "same_fills_before_slippage_and_fees": 0.0215532,
+          "audit_sha256": "e3b06bc408e553c0918d7e4c494c0036f6384d8d02b190bf23d14838ed26e1db"
+        },
+        {
+          "slippage_bps": 15,
+          "no_fill": {
+            "lot_budget": 253,
+            "trigger": 25
+          },
+          "delayed_sells": {
+            "near_lower_limit_or_reference_missing": 1
+          },
+          "closed": 618,
+          "unresolved": 0,
+          "invested_nights": 192,
+          "corporate_action_proxy_count": 4,
+          "trade_win_rate": 0.3511326860841424,
+          "mean_trade_return": -0.0030201040687977917,
+          "total_fees_cny": 8062.02,
+          "net_return": -0.11669779999999996,
+          "max_drawdown": 0.12551481509103446,
+          "same_notional_etf_gross_return": -0.004810609881301431,
+          "next_day_high_over_2pct": {
+            "hits": 246,
+            "observed": 618,
+            "unavailable": 0
+          },
+          "same_fills_before_slippage_and_fees": 0.0204132,
+          "audit_sha256": "847c7b8238fdff28fa6050dffe3a146f7544b97542790e496d4e4354770dd2bd"
+        }
+      ]
+    },
+    "2026": {
+      "start": "2026-01-05",
+      "last_signal": "2026-08-05",
+      "end": "2026-08-06",
+      "status": {
+        "SIGNAL": 97,
+        "RISK_OFF": 45
+      },
+      "sessions": 143,
+      "picks": 425,
+      "min_coverage": 0.9663865546218487,
+      "mean_coverage": 0.9932536394839627,
+      "signals_sha256": "27dee7aff7d91503e8a812e753b54728acd235d9089dd058783f1a41373dbdf0",
+      "scenarios": [
+        {
+          "slippage_bps": 5,
+          "no_fill": {
+            "lot_budget": 146,
+            "trigger": 6
+          },
+          "delayed_sells": {},
+          "closed": 273,
+          "unresolved": 0,
+          "invested_nights": 96,
+          "corporate_action_proxy_count": 0,
+          "trade_win_rate": 0.38461538461538464,
+          "mean_trade_return": -0.0030059528576054655,
+          "total_fees_cny": 3595.04,
+          "net_return": -0.04950039999999989,
+          "max_drawdown": 0.0516300999999999,
+          "same_notional_etf_gross_return": -0.005434846730917493,
+          "next_day_high_over_2pct": {
+            "hits": 102,
+            "observed": 273,
+            "unavailable": 0
+          },
+          "same_fills_before_slippage_and_fees": 0.00135,
+          "audit_sha256": "6bb69ddda87e6a648df820ba284bbb231a0115d603bb888f3f63238bbf8461e4"
+        },
+        {
+          "slippage_bps": 15,
+          "no_fill": {
+            "lot_budget": 146,
+            "trigger": 7
+          },
+          "delayed_sells": {},
+          "closed": 272,
+          "unresolved": 0,
+          "invested_nights": 96,
+          "corporate_action_proxy_count": 0,
+          "trade_win_rate": 0.3639705882352941,
+          "mean_trade_return": -0.0036681018986228883,
+          "total_fees_cny": 3576.69,
+          "net_return": -0.06117689999999998,
+          "max_drawdown": 0.06210579999999999,
+          "same_notional_etf_gross_return": -0.005033873114841665,
+          "next_day_high_over_2pct": {
+            "hits": 100,
+            "observed": 272,
+            "unavailable": 0
+          },
+          "same_fills_before_slippage_and_fees": 0.00081,
+          "audit_sha256": "24d2ffa4e98c7bc5eddc5afb8e3bebc17ccb1ae47c1ded6149b4fe9d03c71c9d"
+        }
+      ]
+    }
+  }
+}
