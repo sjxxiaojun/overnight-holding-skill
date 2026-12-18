@@ -33,4 +33,6 @@ python -m research.joint.acquire --workers 20 --write-evidence
 | `receipts/<code>.json` | 每只股票来源与衍生文件摘要，以及各年通过质量校验的信号前缀数量。 |
 | `audit_raw/<code>.parquet` | 按 `SHA256('joint-audit-v1:' + 六位代码)` 预定的 12 只股票的完整原文件，供独立抽查。 |
 
+[年度覆盖](../research/joint/evidence/broad_coverage.json)以每日仍在上市区间内的冻结名单为分母，统计通过行情前缀校验的比例。每日 ST 条件、历史数据完整性和成交限制会进一步影响策略可交易范围。跨源收盘价核对限两源都有正收盘价、日线有正成交额且分钟源有唯一 15:00 记录的股票日。
+
 分钟记录提供 OHLC 和成交量额。实际到达时间、盘口队列、实际单笔费用以及官方涨跌停价需由交易时点的可靠来源另行验证。时间标签模拟依赖研究协议的假设。板块、停牌、除权和日线来源限制见 [联合预案](JOINT_PROTOCOL.md) 与 [基准数据说明](DATA_ACCESS.md)。

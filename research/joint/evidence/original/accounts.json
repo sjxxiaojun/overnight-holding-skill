@@ -1,0 +1,61 @@
+{
+  "universe": "original",
+  "panel_sha256": "2e47fe68d78379f990501ce535d04e545c457a96d6746703242d981add8a57e5",
+  "exchange_calendar_sha256": "9e05bd38bcd096ed63a497039ae3a4cab8e7ba219d0c2bbd0534e5982c58ba8d",
+  "portfolio_protocol_sha256": "d229d50ee4baf58d5523b04e5a3110c017aaaa4a43e1197eb1274cf3a9fb23f4",
+  "raw_sources_available": 121,
+  "scenario_registry": [
+    "baseline_v4",
+    "no_sector_scoring",
+    "no_relative_strength",
+    "no_rising_lows",
+    "no_amount",
+    "no_trend",
+    "no_cooling",
+    "no_risk_breaker",
+    "alt_flow_vwap_rs_crowding",
+    "neutral_matched",
+    "sparse_1",
+    "sparse_2",
+    "exit_open_0930",
+    "exit_time_0935",
+    "exit_time_0945",
+    "exit_time_1000",
+    "exit_time_1030",
+    "exit_fixed_bracket",
+    "exit_trailing_stop",
+    "exit_opening_strength",
+    "exit_sector_breadth"
+  ],
+  "year_coverage": {
+    "2020": 243,
+    "2021": 243,
+    "2022": 242,
+    "2023": 242,
+    "2024": 242,
+    "2025": 243,
+    "2026": 143
+  },
+  "local_execution_sha256": {
+    "equity_audit.csv": "400f5158443bdf0dcbde225b6c9214788e179f62838f1696b3e9e1ec0fb8de3c",
+    "orders.jsonl": "24019c88c414a8069bcb7ad160d64bb78e97f3444b54ce9716660ca823a687bb",
+    "signals.jsonl": "d8018b987a4ac381b8d6f4fff309dabca2957f31b9195db0060d69ea28ccea9d",
+    "frozen_entries.jsonl": "34596b13420f85b37de5f1a03884928f0c575cedf3c61d059caee4433f197312",
+    "portfolio_results.json": "4ee473a454f9c8b835eb15e8400ac246e377545dbf970f8f7a65de7da49330c6"
+  },
+  "panel": {
+    "universe": "original",
+    "stocks": 120,
+    "rows": 191760,
+    "eligible_rows": 181525,
+    "missed_identity_rows": 0,
+    "missing_archives": [],
+    "sessions": 1598,
+    "first_session": "2020-01-02",
+    "last_session": "2026-08-06",
+    "last_signal_label": "14:29",
+    "benchmark_valid_sessions": 1463,
+    "sessions_meeting_90pct_coverage": 1597,
+    "average_coverage": 0.9823338103974686
+  }
+}

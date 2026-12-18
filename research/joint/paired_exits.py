@@ -10,12 +10,13 @@ from itertools import groupby
 import json
 from pathlib import Path
 from statistics import fmean, median
+from tempfile import TemporaryDirectory
 
 import duckdb
 
 from overnight_v4.replay import _money
 from research.joint.exits import CHALLENGERS, CONTROL, POLICIES, FrozenEntry, simulate_exit
-from research.joint.portfolio import COST_SCENARIOS, PRINCIPAL, load_market
+from research.joint.portfolio import COST_SCENARIOS, ENTRY_LABEL, PRINCIPAL, load_market
 from research.joint.run_portfolio import PROTOCOL, _sha, read_sessions, resolve_raw_paths
 
 
@@ -84,6 +85,7 @@ def _read_entries(path, universe, sessions, baseline):
                 or raw["notional"] != raw["entry"]["notional"]
                 or any(raw[name] != raw["entry"][name] for name in ("price", "shares", "reference"))
                 or entry.debit != -raw["entry"]["cash_flow"]
+                or raw["entry"]["timestamp"][:16] != f"{entry.entry_day}T{ENTRY_LABEL}"
             ):
                 raise ValueError(f"Frozen entry debit does not reconcile: {key}")
             lots[key] = (entry, raw)
@@ -241,11 +243,11 @@ def write_evidence(summary, output):
     """Write compact, source-free summaries for repository review."""
     output.mkdir(parents=True, exist_ok=True)
     with (output / "exits_summary.csv").open("w", newline="", encoding="utf-8") as pooled:
-        writer = csv.DictWriter(pooled, fieldnames=COMPACT_FIELDS)
+        writer = csv.DictWriter(pooled, fieldnames=COMPACT_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(_compact_rows(summary["universe"], "pooled_descriptive", summary["pooled_descriptive_costs"]))
     with (output / "exits_by_year.csv").open("w", newline="", encoding="utf-8") as annual:
-        writer = csv.DictWriter(annual, fieldnames=COMPACT_FIELDS)
+        writer = csv.DictWriter(annual, fieldnames=COMPACT_FIELDS, lineterminator="\n")
         writer.writeheader()
         for year, period in summary["periods"].items():
             writer.writerows(_compact_rows(summary["universe"], year, period["costs"]))
@@ -286,34 +288,40 @@ def run(panel, calendar, archives, frozen, equity, output, universe, from_year, 
     }
     all_results = {name: {policy: {} for policy in POLICIES} for name in COST_NAMES.values()}
     feed = duckdb.connect(config={"threads": 3, "memory_limit": "1100MB"})
-    try:
-        with (
-            (output / "exit_fills.jsonl").open("w", encoding="utf-8") as evidence,
-            (output / "daily.csv").open("w", newline="", encoding="utf-8") as daily,
-        ):
-            writer = csv.DictWriter(daily, fieldnames=DAILY_FIELDS)
-            writer.writeheader()
-            for year, dates in groupby(sessions, key=lambda day: day[:4]):
-                period = list(dates)
-                current = {key: value for key, value in lots.items() if key[0][:4] == year}
-                results = _replay_period(feed, panel, archives, period, current, evidence)
-                writer.writerows(_daily(universe, period, baseline, current, results))
-                summary["periods"][year] = {
-                    "sessions": len(period), "frozen_entries": len(current),
-                    "blocked_baseline_days": sum(baseline[day][0] == "BLOCKED" for day in period),
-                    "unknown_baseline_entries": sum(baseline[day][2] for day in period),
-                    "costs": _summarize(current, results),
-                }
-                for name, routes in results.items():
-                    for policy, orders in routes.items():
-                        all_results[name][policy].update(orders)
-                print(f"{universe} {year}: compared {len(current)} frozen entries under {len(POLICIES)} exit policies", flush=True)
-    finally:
-        feed.close()
-    summary["pooled_descriptive_costs"] = _summarize(lots, all_results)
-    summary["exit_fills_sha256"] = _sha(output / "exit_fills.jsonl")
-    summary["daily_sha256"] = _sha(output / "daily.csv")
-    (output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    with TemporaryDirectory(dir=output) as tmp:
+        staged = Path(tmp)
+        try:
+            with (
+                (staged / "exit_fills.jsonl").open("w", encoding="utf-8") as evidence,
+                (staged / "daily.csv").open("w", newline="", encoding="utf-8") as daily,
+            ):
+                writer = csv.DictWriter(daily, fieldnames=DAILY_FIELDS)
+                writer.writeheader()
+                for year, dates in groupby(sessions, key=lambda day: day[:4]):
+                    period = list(dates)
+                    current = {key: value for key, value in lots.items() if key[0][:4] == year}
+                    results = _replay_period(feed, panel, archives, period, current, evidence)
+                    writer.writerows(_daily(universe, period, baseline, current, results))
+                    summary["periods"][year] = {
+                        "sessions": len(period), "frozen_entries": len(current),
+                        "blocked_baseline_days": sum(baseline[day][0] == "BLOCKED" for day in period),
+                        "unknown_baseline_entries": sum(baseline[day][2] for day in period),
+                        "costs": _summarize(current, results),
+                    }
+                    for name, routes in results.items():
+                        for policy, orders in routes.items():
+                            all_results[name][policy].update(orders)
+                    print(f"{universe} {year}: compared {len(current)} frozen entries under {len(POLICIES)} exit policies", flush=True)
+        finally:
+            feed.close()
+        summary["pooled_descriptive_costs"] = _summarize(lots, all_results)
+        summary["exit_fills_sha256"] = _sha(staged / "exit_fills.jsonl")
+        summary["daily_sha256"] = _sha(staged / "daily.csv")
+        (staged / "summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        )
+        for name in ("exit_fills.jsonl", "daily.csv", "summary.json"):
+            (staged / name).replace(output / name)
     return summary
 
 

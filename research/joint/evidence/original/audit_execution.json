@@ -1,0 +1,25 @@
+{
+  "universe": "original",
+  "portfolio": {
+    "orders": 489666,
+    "buy_legs": 346364,
+    "sell_legs": 346364,
+    "corporate_action_proxy_legs": 2289,
+    "equity_rows": 201348,
+    "scan_blocked_rows": 17010,
+    "account_trials": 882,
+    "verified_vendor_minutes": 33254
+  },
+  "fixed_entry_exits": {
+    "exit_trials": 89640,
+    "closed_exits": 88986,
+    "unresolved_exits": 654,
+    "cohort_rows": 47940,
+    "control_entry_data_blocked": 135,
+    "control_closed": 941,
+    "control_no_entry": 500,
+    "control_exit_unresolved": 22,
+    "verified_vendor_minutes": 22830,
+    "frozen_entries": 2988
+  }
+}

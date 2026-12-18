@@ -36,3 +36,6 @@ research_output/
 results/
 runs/
 data/
+
+# DuckDB spill files
+.tmp/

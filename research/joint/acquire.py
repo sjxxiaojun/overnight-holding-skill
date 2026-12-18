@@ -164,6 +164,7 @@ def write_coverage_evidence(root, plan, status):
     receipts = [json.loads(path.read_text(encoding="utf-8")) for path in (root / "receipts").glob("*.json")]
     ready_codes = {item["code"] for item in receipts if item["status"] == "ready"}
     signal_paths = [str(root / "signal" / f"{code}.parquet") for code in sorted(ready_codes)]
+    bar_paths = [str(root / "bars" / f"{code}.parquet") for code in sorted(ready_codes)]
     if not signal_paths:
         raise ValueError("Coverage needs at least one verified compact signal file")
     with duckdb.connect(config={"threads": 2, "memory_limit": "1GB"}) as db:
@@ -211,6 +212,15 @@ def write_coverage_evidence(root, plan, status):
         """, params=[str(CACHE / "CryUshio_trade_calendar.parquet"), END, str(root / "universe.csv"),
                       str(CACHE / "CryUshio_stock_basic.parquet"), signal_paths,
                       str(CACHE / "neigezhu_no_bar_day_classification.csv")]).fetchall()
+        closes = db.sql("""
+            with tape as (select symbol, timestamp::date as day, max(close) as close from read_parquet(?)
+                          where timestamp::time=time '15:00' and timestamp::date between '2020-01-01' and ?::date
+                          group by 1, 2 having count(*)=1)
+            select year(day), count(*), countif(abs(t.close - d.close) > .005),
+                   countif(abs(t.close / d.close - 1) > .01)
+            from tape t join read_parquet(?) d on t.symbol=d.stock_code and t.day=d.date
+            where d.amount>0 and d.close>0 and t.close>0 group by 1 order by 1
+        """, params=[bar_paths, END, str(CACHE / "CryUshio_daily.parquet")]).fetchall()
     annual = {}
     for year, sessions, disagreements, etf_missing in calendar:
         annual[str(year)] = {"sessions": sessions, "calendar_disagreements": disagreements,
@@ -223,6 +233,9 @@ def write_coverage_evidence(root, plan, status):
                                  vendor_unresolved_days_without_prefix=unresolved,
                                  unclassified_days_without_prefix=unclassified,
                                  min_daily_prefix_coverage=min_day, mean_daily_prefix_coverage=mean_day)
+    for year, pairs, half_cent, one_percent in closes:
+        annual[str(year)].update(matched_positive_closes=pairs, close_mismatch_over_half_cent=half_cent,
+                                 relative_close_mismatch_over_one_percent=one_percent)
     evidence = {key: value for key, value in plan.items() if key != "files"}
     evidence.update(acquisition=status, annual=annual)
     atomic_json(EVIDENCE / "broad_coverage.json", evidence)
