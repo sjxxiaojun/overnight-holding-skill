@@ -1,0 +1,60 @@
+{
+  "version": "v4.1-portfolio-1",
+  "status": "historical protocol registered before new portfolio outputs",
+  "model_fit": "none; each variant, threshold, control and exit policy is fixed across all annual windows",
+  "windows": {
+    "development_context": [2020, 2021, 2022],
+    "primary_historical_validation": [2023, 2024],
+    "already_exposed": [2025, 2026],
+    "earliest_requested_session": "2020-01-01",
+    "latest_requested_session": "2026-08-06",
+    "split_policy": "Each annual account starts flat at CNY 100000; last exchange session is liquidation-only. No order or forward outcome enters another fold. Prior market observations may warm up scoring; cooldown starts empty at each fold."
+  },
+  "universes": {
+    "original": "Original fixed 120 constituent roster. Survivor and retrospective membership bias apply.",
+    "broad": "Existing data expansion limited by archive and frozen sampling; report membership, coverage and sector provenance separately."
+  },
+  "ranking": {
+    "baseline": "baseline_v4",
+    "variants": [
+      "no_sector_scoring", "no_relative_strength", "no_rising_lows", "no_amount",
+      "no_trend", "no_cooling", "no_risk_breaker", "alt_flow_vwap_rs_crowding",
+      "neutral_matched", "sparse_1", "sparse_2"
+    ],
+    "neutral": "Same baseline gates, score threshold, sector caps, signal dates, and baseline previous-pick cooling; deterministic SHA256 ranking with salt v41-neutral-1.",
+    "sparse": "Cap baseline ranking at one or two picks with the same 8% per-pick cash allocation, no redistribution and own cooling history."
+  },
+  "execution": {
+    "decision": "14:30 Shanghai time, with market data through the 14:29 bar label",
+    "entry": "One attempt at the open of the 14:36 end-labeled bar; no resizing, repricing, substitution or partial fills after the signal",
+    "baseline_exit": "legacy_0935_label",
+    "exit_challengers": [
+      "open_0930", "time_0935", "time_0945", "time_1000", "time_1030",
+      "fixed_bracket", "trailing_stop", "opening_strength", "sector_breadth"
+    ],
+    "exit_retry": "After a blocked exit, retry according to the route through 14:30; on subsequent sessions retry the opening exit. Suppress new entries while a prior position remains unresolved. A changed adjustment factor uses a separately flagged economic proceeds and mark proxy, following the V4.0 study. Missing or invalid adjustment evidence stays unresolved.",
+    "fees": {
+      "commission_rate": 0.0003,
+      "minimum_commission_cny": 5,
+      "transfer_rate": {"before_2022-04-29": 0.00002, "from_2022-04-29": 0.00001},
+      "sell_stamp_rate": {"before_2023-08-28": 0.001, "from_2023-08-28": 0.0005},
+      "commission_interpretation": "Assumed all-in brokerage rate inclusive of exchange handling and securities management levies; ChinaClear transfer fees charged separately.",
+      "sources": [
+        "https://www.mof.gov.cn/jrttts/202308/t20230828_3904235.htm",
+        "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202204/t20220429_1964160.shtml",
+        "https://www.hkex.com.hk/-/media/hkex-market/services/circulars-and-notices/participant-and-members-circulars/sehk/2023/ct13723b.pdf"
+      ]
+    },
+    "cost_scenarios": [
+      {"name": "5bp", "slippage_each_side_bps": 5, "fee_multiplier": 1},
+      {"name": "15bp", "slippage_each_side_bps": 15, "fee_multiplier": 1},
+      {"name": "double", "slippage_each_side_bps": 10, "fee_multiplier": 2}
+    ],
+    "participation": 0.05,
+    "lot_policy": "Main and ChiNext 100-share round lots; STAR conservative integral 100-share lots with minimum 200 shares.",
+    "protective_limit_guards": "No verified historical limit table. Use adjusted previous close as proxy and ±9%, ±19% starting 2020-08-24 on ChiNext and for STAR, and ±4.5% for previously flagged ST; apply both raw and modeled prices. One-minute volume and price envelopes are fill proxies.",
+    "capital": "Cash-only; each position budget is 8% of available cash immediately preceding the simultaneous order batch, reserved at its trigger ceiling. Fixed-principal shadow account starts with the same CNY 100000, allocates against that reference and remains cash constrained.",
+    "no_inference_rule": "Missing entry evidence and unavailable position marks are explicit; full-period net return and drawdown require a reconciled final cash balance and complete marks. An exchange date with a blocked scan remains in the ledger."
+  },
+  "comparison": "Primary 5bp baseline versus deterministic matched neutral on paired common sessions. Rank/exit and cost families remain visible regardless of outcome. Fixed-principal shadow runs apply to the entire family. Inference conventions are separately frozen by the audit owner."
+}

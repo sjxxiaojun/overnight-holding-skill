@@ -1,0 +1,776 @@
+{
+  "version": "overnight-v4.1-joint-factors-1",
+  "v4_score_components": [
+    "sector",
+    "rs5",
+    "higher_low",
+    "amount",
+    "trend"
+  ],
+  "v4_config": {
+    "min_turnover": 250000000.0,
+    "max_dist_ma10": 0.055,
+    "max_amplitude": 0.095,
+    "min_drop_5d": -0.12,
+    "min_change": -0.03,
+    "max_change": 0.065,
+    "min_rs5": 0.005,
+    "breaker_ret3": -0.005,
+    "sector_lead": -0.015,
+    "sector_floor": -0.03,
+    "min_score": 50,
+    "max_picks": 5,
+    "leader_cap": 2,
+    "other_cap": 1,
+    "weight": 0.08,
+    "min_coverage": 0.9
+  },
+  "variants": [
+    {
+      "name": "baseline_v4",
+      "remove_points": null,
+      "cooling": true,
+      "risk_breaker": true,
+      "ranking": "v4"
+    },
+    {
+      "name": "no_sector_scoring",
+      "remove_points": "sector",
+      "cooling": true,
+      "risk_breaker": true,
+      "ranking": "v4"
+    },
+    {
+      "name": "no_relative_strength",
+      "remove_points": "rs5",
+      "cooling": true,
+      "risk_breaker": true,
+      "ranking": "v4"
+    },
+    {
+      "name": "no_rising_lows",
+      "remove_points": "higher_low",
+      "cooling": true,
+      "risk_breaker": true,
+      "ranking": "v4"
+    },
+    {
+      "name": "no_amount",
+      "remove_points": "amount",
+      "cooling": true,
+      "risk_breaker": true,
+      "ranking": "v4"
+    },
+    {
+      "name": "no_trend",
+      "remove_points": "trend",
+      "cooling": true,
+      "risk_breaker": true,
+      "ranking": "v4"
+    },
+    {
+      "name": "no_cooling",
+      "remove_points": null,
+      "cooling": false,
+      "risk_breaker": true,
+      "ranking": "v4"
+    },
+    {
+      "name": "no_risk_breaker",
+      "remove_points": null,
+      "cooling": true,
+      "risk_breaker": false,
+      "ranking": "v4"
+    },
+    {
+      "name": "alt_flow_vwap_rs_crowding",
+      "remove_points": null,
+      "cooling": true,
+      "risk_breaker": true,
+      "ranking": "flow"
+    },
+    {
+      "name": "neutral_matched",
+      "remove_points": null,
+      "cooling": true,
+      "risk_breaker": true,
+      "ranking": "neutral"
+    }
+  ],
+  "challenger_score": {
+    "flow": 5.0,
+    "vwap": 5.0,
+    "relative_strength": 5.0,
+    "crowding": -5.0
+  },
+  "challenger_thresholds": {
+    "vwap_clip_fraction": 0.01,
+    "rs5_clip_fraction": 0.06,
+    "relative_amount_start": 1.0,
+    "relative_amount_clip_width": 1.5
+  },
+  "neutral_salt": "v41-neutral-1",
+  "periods": {
+    "development_2020_22": [
+      "2020-01-01",
+      "2022-12-31"
+    ],
+    "historical_validation_2023_24": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "exposed_2025_26": [
+      "2025-01-01",
+      "2026-08-06"
+    ],
+    "2020": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "2021": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "2022": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "2023": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "2024": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "factors": [
+    {
+      "name": "momentum_1d",
+      "family": "momentum",
+      "expression": "change_rate",
+      "hypothesis": "Continuation relative to prior close"
+    },
+    {
+      "name": "momentum_3d",
+      "family": "momentum",
+      "expression": "ret3",
+      "hypothesis": "Short swing continuation"
+    },
+    {
+      "name": "momentum_5d",
+      "family": "momentum",
+      "expression": "ret5",
+      "hypothesis": "Weekly swing continuation"
+    },
+    {
+      "name": "benchmark_rs_1d",
+      "family": "relative_strength",
+      "expression": "change_rate - benchmark_change_rate",
+      "hypothesis": "Excess over the benchmark since prior close"
+    },
+    {
+      "name": "benchmark_rs_3d",
+      "family": "relative_strength",
+      "expression": "ret3 - benchmark_ret3",
+      "hypothesis": "Excess over the benchmark over three sessions"
+    },
+    {
+      "name": "benchmark_rs_5d",
+      "family": "relative_strength",
+      "expression": "rs5",
+      "hypothesis": "Excess over the benchmark over five sessions"
+    },
+    {
+      "name": "sector_rs_1d",
+      "family": "relative_strength",
+      "expression": "change_rate - sector_change_rate",
+      "hypothesis": "Continuation above peer returns since prior close"
+    },
+    {
+      "name": "sector_rs_5d",
+      "family": "relative_strength",
+      "expression": "ret5 - sector_ret5",
+      "hypothesis": "Weekly continuation above peers"
+    },
+    {
+      "name": "ma5_distance",
+      "family": "trend",
+      "expression": "signal_price / nullif(ma5, 0) - 1",
+      "hypothesis": "Support above the short average"
+    },
+    {
+      "name": "ma10_distance",
+      "family": "trend",
+      "expression": "dist_ma10",
+      "hypothesis": "Continuation above the medium average"
+    },
+    {
+      "name": "ma20_distance",
+      "family": "trend",
+      "expression": "signal_price / nullif(ma20, 0) - 1",
+      "hypothesis": "Continuation above the month average"
+    },
+    {
+      "name": "ma5_ma20_slope",
+      "family": "trend",
+      "expression": "ma5 / nullif(ma20, 0) - 1",
+      "hypothesis": "Fast and slow trend separation"
+    },
+    {
+      "name": "low_vs_yesterday",
+      "family": "support",
+      "expression": "low / nullif(prev_low, 0) - 1",
+      "hypothesis": "Higher intraday floor"
+    },
+    {
+      "name": "higher_low_streak",
+      "family": "support",
+      "expression": "hl_streak",
+      "hypothesis": "Persistence of higher lows"
+    },
+    {
+      "name": "intraday_close_location",
+      "family": "support",
+      "expression": "(signal_price - low) / nullif(high - low, 0)",
+      "hypothesis": "Price holds near the intraday high"
+    },
+    {
+      "name": "intraday_vwap_distance",
+      "family": "support",
+      "expression": "vwap_distance",
+      "hypothesis": "Acceptance above the volume-weighted price"
+    },
+    {
+      "name": "log_turnover",
+      "family": "liquidity",
+      "expression": "ln(nullif(turnover, 0))",
+      "hypothesis": "Larger observed trading capacity"
+    },
+    {
+      "name": "daily_relative_amount",
+      "family": "liquidity",
+      "expression": "amount_ratio",
+      "hypothesis": "Unusually active trading versus completed days"
+    },
+    {
+      "name": "low_intraday_amplitude",
+      "family": "anti_crowding",
+      "expression": "-amplitude",
+      "hypothesis": "Smaller intraday excursions"
+    },
+    {
+      "name": "low_daily_volatility",
+      "family": "anti_crowding",
+      "expression": "-daily_volatility_20d",
+      "hypothesis": "Calmer preceding sessions"
+    },
+    {
+      "name": "late_momentum_5m",
+      "family": "late_momentum",
+      "expression": "momentum_5m",
+      "hypothesis": "Trailing price continuation"
+    },
+    {
+      "name": "late_log_amount_5m",
+      "family": "late_liquidity",
+      "expression": "ln(nullif(amount_5m, 0))",
+      "hypothesis": "High trailing turnover"
+    },
+    {
+      "name": "late_turnover_share_5m",
+      "family": "late_liquidity",
+      "expression": "amount_5m / nullif(turnover, 0)",
+      "hypothesis": "Late turnover increases as a share of the session"
+    },
+    {
+      "name": "late_relative_amount_5m",
+      "family": "late_liquidity",
+      "expression": "relative_amount_5m",
+      "hypothesis": "Unusual turnover versus the same clock window historically"
+    },
+    {
+      "name": "late_signed_amount_5m",
+      "family": "late_flow",
+      "expression": "signed_amount_5m",
+      "hypothesis": "Net up-bar turnover in yuan"
+    },
+    {
+      "name": "late_signed_fraction_5m",
+      "family": "late_flow",
+      "expression": "signed_amount_5m / nullif(amount_5m, 0)",
+      "hypothesis": "Share of up-bar turnover net of down-bar turnover"
+    },
+    {
+      "name": "late_flow_x_activity_5m",
+      "family": "late_flow",
+      "expression": "(signed_amount_5m / nullif(amount_5m, 0)) * relative_amount_5m",
+      "hypothesis": "Directional turnover accompanied by abnormal participation"
+    },
+    {
+      "name": "late_low_range_5m",
+      "family": "anti_crowding",
+      "expression": "-range_5m",
+      "hypothesis": "Smaller trailing range"
+    },
+    {
+      "name": "late_low_volatility_5m",
+      "family": "anti_crowding",
+      "expression": "-volatility_5m",
+      "hypothesis": "Less noisy trailing price changes"
+    },
+    {
+      "name": "late_momentum_per_vol_5m",
+      "family": "late_momentum",
+      "expression": "momentum_5m / nullif(volatility_5m, 0)",
+      "hypothesis": "Continuation per unit of trailing volatility"
+    },
+    {
+      "name": "late_momentum_15m",
+      "family": "late_momentum",
+      "expression": "momentum_15m",
+      "hypothesis": "Trailing price continuation"
+    },
+    {
+      "name": "late_log_amount_15m",
+      "family": "late_liquidity",
+      "expression": "ln(nullif(amount_15m, 0))",
+      "hypothesis": "High trailing turnover"
+    },
+    {
+      "name": "late_turnover_share_15m",
+      "family": "late_liquidity",
+      "expression": "amount_15m / nullif(turnover, 0)",
+      "hypothesis": "Late turnover increases as a share of the session"
+    },
+    {
+      "name": "late_relative_amount_15m",
+      "family": "late_liquidity",
+      "expression": "relative_amount_15m",
+      "hypothesis": "Unusual turnover versus the same clock window historically"
+    },
+    {
+      "name": "late_signed_amount_15m",
+      "family": "late_flow",
+      "expression": "signed_amount_15m",
+      "hypothesis": "Net up-bar turnover in yuan"
+    },
+    {
+      "name": "late_signed_fraction_15m",
+      "family": "late_flow",
+      "expression": "signed_amount_15m / nullif(amount_15m, 0)",
+      "hypothesis": "Share of up-bar turnover net of down-bar turnover"
+    },
+    {
+      "name": "late_flow_x_activity_15m",
+      "family": "late_flow",
+      "expression": "(signed_amount_15m / nullif(amount_15m, 0)) * relative_amount_15m",
+      "hypothesis": "Directional turnover accompanied by abnormal participation"
+    },
+    {
+      "name": "late_low_range_15m",
+      "family": "anti_crowding",
+      "expression": "-range_15m",
+      "hypothesis": "Smaller trailing range"
+    },
+    {
+      "name": "late_low_volatility_15m",
+      "family": "anti_crowding",
+      "expression": "-volatility_15m",
+      "hypothesis": "Less noisy trailing price changes"
+    },
+    {
+      "name": "late_momentum_per_vol_15m",
+      "family": "late_momentum",
+      "expression": "momentum_15m / nullif(volatility_15m, 0)",
+      "hypothesis": "Continuation per unit of trailing volatility"
+    },
+    {
+      "name": "late_momentum_30m",
+      "family": "late_momentum",
+      "expression": "momentum_30m",
+      "hypothesis": "Trailing price continuation"
+    },
+    {
+      "name": "late_log_amount_30m",
+      "family": "late_liquidity",
+      "expression": "ln(nullif(amount_30m, 0))",
+      "hypothesis": "High trailing turnover"
+    },
+    {
+      "name": "late_turnover_share_30m",
+      "family": "late_liquidity",
+      "expression": "amount_30m / nullif(turnover, 0)",
+      "hypothesis": "Late turnover increases as a share of the session"
+    },
+    {
+      "name": "late_relative_amount_30m",
+      "family": "late_liquidity",
+      "expression": "relative_amount_30m",
+      "hypothesis": "Unusual turnover versus the same clock window historically"
+    },
+    {
+      "name": "late_signed_amount_30m",
+      "family": "late_flow",
+      "expression": "signed_amount_30m",
+      "hypothesis": "Net up-bar turnover in yuan"
+    },
+    {
+      "name": "late_signed_fraction_30m",
+      "family": "late_flow",
+      "expression": "signed_amount_30m / nullif(amount_30m, 0)",
+      "hypothesis": "Share of up-bar turnover net of down-bar turnover"
+    },
+    {
+      "name": "late_flow_x_activity_30m",
+      "family": "late_flow",
+      "expression": "(signed_amount_30m / nullif(amount_30m, 0)) * relative_amount_30m",
+      "hypothesis": "Directional turnover accompanied by abnormal participation"
+    },
+    {
+      "name": "late_low_range_30m",
+      "family": "anti_crowding",
+      "expression": "-range_30m",
+      "hypothesis": "Smaller trailing range"
+    },
+    {
+      "name": "late_low_volatility_30m",
+      "family": "anti_crowding",
+      "expression": "-volatility_30m",
+      "hypothesis": "Less noisy trailing price changes"
+    },
+    {
+      "name": "late_momentum_per_vol_30m",
+      "family": "late_momentum",
+      "expression": "momentum_30m / nullif(volatility_30m, 0)",
+      "hypothesis": "Continuation per unit of trailing volatility"
+    },
+    {
+      "name": "sector_neutral__momentum_1d",
+      "family": "momentum",
+      "expression": "case when count(momentum_1d) over peers >= 5 then momentum_1d - avg(momentum_1d) over peers end",
+      "hypothesis": "Continuation relative to prior close, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__momentum_3d",
+      "family": "momentum",
+      "expression": "case when count(momentum_3d) over peers >= 5 then momentum_3d - avg(momentum_3d) over peers end",
+      "hypothesis": "Short swing continuation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__momentum_5d",
+      "family": "momentum",
+      "expression": "case when count(momentum_5d) over peers >= 5 then momentum_5d - avg(momentum_5d) over peers end",
+      "hypothesis": "Weekly swing continuation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__benchmark_rs_1d",
+      "family": "relative_strength",
+      "expression": "case when count(benchmark_rs_1d) over peers >= 5 then benchmark_rs_1d - avg(benchmark_rs_1d) over peers end",
+      "hypothesis": "Excess over the benchmark since prior close, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__benchmark_rs_3d",
+      "family": "relative_strength",
+      "expression": "case when count(benchmark_rs_3d) over peers >= 5 then benchmark_rs_3d - avg(benchmark_rs_3d) over peers end",
+      "hypothesis": "Excess over the benchmark over three sessions, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__benchmark_rs_5d",
+      "family": "relative_strength",
+      "expression": "case when count(benchmark_rs_5d) over peers >= 5 then benchmark_rs_5d - avg(benchmark_rs_5d) over peers end",
+      "hypothesis": "Excess over the benchmark over five sessions, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__sector_rs_1d",
+      "family": "relative_strength",
+      "expression": "case when count(sector_rs_1d) over peers >= 5 then sector_rs_1d - avg(sector_rs_1d) over peers end",
+      "hypothesis": "Continuation above peer returns since prior close, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__sector_rs_5d",
+      "family": "relative_strength",
+      "expression": "case when count(sector_rs_5d) over peers >= 5 then sector_rs_5d - avg(sector_rs_5d) over peers end",
+      "hypothesis": "Weekly continuation above peers, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__ma5_distance",
+      "family": "trend",
+      "expression": "case when count(ma5_distance) over peers >= 5 then ma5_distance - avg(ma5_distance) over peers end",
+      "hypothesis": "Support above the short average, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__ma10_distance",
+      "family": "trend",
+      "expression": "case when count(ma10_distance) over peers >= 5 then ma10_distance - avg(ma10_distance) over peers end",
+      "hypothesis": "Continuation above the medium average, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__ma20_distance",
+      "family": "trend",
+      "expression": "case when count(ma20_distance) over peers >= 5 then ma20_distance - avg(ma20_distance) over peers end",
+      "hypothesis": "Continuation above the month average, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__ma5_ma20_slope",
+      "family": "trend",
+      "expression": "case when count(ma5_ma20_slope) over peers >= 5 then ma5_ma20_slope - avg(ma5_ma20_slope) over peers end",
+      "hypothesis": "Fast and slow trend separation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__low_vs_yesterday",
+      "family": "support",
+      "expression": "case when count(low_vs_yesterday) over peers >= 5 then low_vs_yesterday - avg(low_vs_yesterday) over peers end",
+      "hypothesis": "Higher intraday floor, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__higher_low_streak",
+      "family": "support",
+      "expression": "case when count(higher_low_streak) over peers >= 5 then higher_low_streak - avg(higher_low_streak) over peers end",
+      "hypothesis": "Persistence of higher lows, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__intraday_close_location",
+      "family": "support",
+      "expression": "case when count(intraday_close_location) over peers >= 5 then intraday_close_location - avg(intraday_close_location) over peers end",
+      "hypothesis": "Price holds near the intraday high, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__intraday_vwap_distance",
+      "family": "support",
+      "expression": "case when count(intraday_vwap_distance) over peers >= 5 then intraday_vwap_distance - avg(intraday_vwap_distance) over peers end",
+      "hypothesis": "Acceptance above the volume-weighted price, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__log_turnover",
+      "family": "liquidity",
+      "expression": "case when count(log_turnover) over peers >= 5 then log_turnover - avg(log_turnover) over peers end",
+      "hypothesis": "Larger observed trading capacity, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__daily_relative_amount",
+      "family": "liquidity",
+      "expression": "case when count(daily_relative_amount) over peers >= 5 then daily_relative_amount - avg(daily_relative_amount) over peers end",
+      "hypothesis": "Unusually active trading versus completed days, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__low_intraday_amplitude",
+      "family": "anti_crowding",
+      "expression": "case when count(low_intraday_amplitude) over peers >= 5 then low_intraday_amplitude - avg(low_intraday_amplitude) over peers end",
+      "hypothesis": "Smaller intraday excursions, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__low_daily_volatility",
+      "family": "anti_crowding",
+      "expression": "case when count(low_daily_volatility) over peers >= 5 then low_daily_volatility - avg(low_daily_volatility) over peers end",
+      "hypothesis": "Calmer preceding sessions, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_momentum_5m",
+      "family": "late_momentum",
+      "expression": "case when count(late_momentum_5m) over peers >= 5 then late_momentum_5m - avg(late_momentum_5m) over peers end",
+      "hypothesis": "Trailing price continuation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_log_amount_5m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_log_amount_5m) over peers >= 5 then late_log_amount_5m - avg(late_log_amount_5m) over peers end",
+      "hypothesis": "High trailing turnover, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_turnover_share_5m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_turnover_share_5m) over peers >= 5 then late_turnover_share_5m - avg(late_turnover_share_5m) over peers end",
+      "hypothesis": "Late turnover increases as a share of the session, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_relative_amount_5m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_relative_amount_5m) over peers >= 5 then late_relative_amount_5m - avg(late_relative_amount_5m) over peers end",
+      "hypothesis": "Unusual turnover versus the same clock window historically, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_signed_amount_5m",
+      "family": "late_flow",
+      "expression": "case when count(late_signed_amount_5m) over peers >= 5 then late_signed_amount_5m - avg(late_signed_amount_5m) over peers end",
+      "hypothesis": "Net up-bar turnover in yuan, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_signed_fraction_5m",
+      "family": "late_flow",
+      "expression": "case when count(late_signed_fraction_5m) over peers >= 5 then late_signed_fraction_5m - avg(late_signed_fraction_5m) over peers end",
+      "hypothesis": "Share of up-bar turnover net of down-bar turnover, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_flow_x_activity_5m",
+      "family": "late_flow",
+      "expression": "case when count(late_flow_x_activity_5m) over peers >= 5 then late_flow_x_activity_5m - avg(late_flow_x_activity_5m) over peers end",
+      "hypothesis": "Directional turnover accompanied by abnormal participation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_low_range_5m",
+      "family": "anti_crowding",
+      "expression": "case when count(late_low_range_5m) over peers >= 5 then late_low_range_5m - avg(late_low_range_5m) over peers end",
+      "hypothesis": "Smaller trailing range, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_low_volatility_5m",
+      "family": "anti_crowding",
+      "expression": "case when count(late_low_volatility_5m) over peers >= 5 then late_low_volatility_5m - avg(late_low_volatility_5m) over peers end",
+      "hypothesis": "Less noisy trailing price changes, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_momentum_per_vol_5m",
+      "family": "late_momentum",
+      "expression": "case when count(late_momentum_per_vol_5m) over peers >= 5 then late_momentum_per_vol_5m - avg(late_momentum_per_vol_5m) over peers end",
+      "hypothesis": "Continuation per unit of trailing volatility, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_momentum_15m",
+      "family": "late_momentum",
+      "expression": "case when count(late_momentum_15m) over peers >= 5 then late_momentum_15m - avg(late_momentum_15m) over peers end",
+      "hypothesis": "Trailing price continuation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_log_amount_15m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_log_amount_15m) over peers >= 5 then late_log_amount_15m - avg(late_log_amount_15m) over peers end",
+      "hypothesis": "High trailing turnover, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_turnover_share_15m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_turnover_share_15m) over peers >= 5 then late_turnover_share_15m - avg(late_turnover_share_15m) over peers end",
+      "hypothesis": "Late turnover increases as a share of the session, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_relative_amount_15m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_relative_amount_15m) over peers >= 5 then late_relative_amount_15m - avg(late_relative_amount_15m) over peers end",
+      "hypothesis": "Unusual turnover versus the same clock window historically, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_signed_amount_15m",
+      "family": "late_flow",
+      "expression": "case when count(late_signed_amount_15m) over peers >= 5 then late_signed_amount_15m - avg(late_signed_amount_15m) over peers end",
+      "hypothesis": "Net up-bar turnover in yuan, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_signed_fraction_15m",
+      "family": "late_flow",
+      "expression": "case when count(late_signed_fraction_15m) over peers >= 5 then late_signed_fraction_15m - avg(late_signed_fraction_15m) over peers end",
+      "hypothesis": "Share of up-bar turnover net of down-bar turnover, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_flow_x_activity_15m",
+      "family": "late_flow",
+      "expression": "case when count(late_flow_x_activity_15m) over peers >= 5 then late_flow_x_activity_15m - avg(late_flow_x_activity_15m) over peers end",
+      "hypothesis": "Directional turnover accompanied by abnormal participation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_low_range_15m",
+      "family": "anti_crowding",
+      "expression": "case when count(late_low_range_15m) over peers >= 5 then late_low_range_15m - avg(late_low_range_15m) over peers end",
+      "hypothesis": "Smaller trailing range, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_low_volatility_15m",
+      "family": "anti_crowding",
+      "expression": "case when count(late_low_volatility_15m) over peers >= 5 then late_low_volatility_15m - avg(late_low_volatility_15m) over peers end",
+      "hypothesis": "Less noisy trailing price changes, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_momentum_per_vol_15m",
+      "family": "late_momentum",
+      "expression": "case when count(late_momentum_per_vol_15m) over peers >= 5 then late_momentum_per_vol_15m - avg(late_momentum_per_vol_15m) over peers end",
+      "hypothesis": "Continuation per unit of trailing volatility, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_momentum_30m",
+      "family": "late_momentum",
+      "expression": "case when count(late_momentum_30m) over peers >= 5 then late_momentum_30m - avg(late_momentum_30m) over peers end",
+      "hypothesis": "Trailing price continuation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_log_amount_30m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_log_amount_30m) over peers >= 5 then late_log_amount_30m - avg(late_log_amount_30m) over peers end",
+      "hypothesis": "High trailing turnover, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_turnover_share_30m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_turnover_share_30m) over peers >= 5 then late_turnover_share_30m - avg(late_turnover_share_30m) over peers end",
+      "hypothesis": "Late turnover increases as a share of the session, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_relative_amount_30m",
+      "family": "late_liquidity",
+      "expression": "case when count(late_relative_amount_30m) over peers >= 5 then late_relative_amount_30m - avg(late_relative_amount_30m) over peers end",
+      "hypothesis": "Unusual turnover versus the same clock window historically, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_signed_amount_30m",
+      "family": "late_flow",
+      "expression": "case when count(late_signed_amount_30m) over peers >= 5 then late_signed_amount_30m - avg(late_signed_amount_30m) over peers end",
+      "hypothesis": "Net up-bar turnover in yuan, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_signed_fraction_30m",
+      "family": "late_flow",
+      "expression": "case when count(late_signed_fraction_30m) over peers >= 5 then late_signed_fraction_30m - avg(late_signed_fraction_30m) over peers end",
+      "hypothesis": "Share of up-bar turnover net of down-bar turnover, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_flow_x_activity_30m",
+      "family": "late_flow",
+      "expression": "case when count(late_flow_x_activity_30m) over peers >= 5 then late_flow_x_activity_30m - avg(late_flow_x_activity_30m) over peers end",
+      "hypothesis": "Directional turnover accompanied by abnormal participation, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_low_range_30m",
+      "family": "anti_crowding",
+      "expression": "case when count(late_low_range_30m) over peers >= 5 then late_low_range_30m - avg(late_low_range_30m) over peers end",
+      "hypothesis": "Smaller trailing range, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_low_volatility_30m",
+      "family": "anti_crowding",
+      "expression": "case when count(late_low_volatility_30m) over peers >= 5 then late_low_volatility_30m - avg(late_low_volatility_30m) over peers end",
+      "hypothesis": "Less noisy trailing price changes, after demeaning within the contemporaneous sector"
+    },
+    {
+      "name": "sector_neutral__late_momentum_per_vol_30m",
+      "family": "late_momentum",
+      "expression": "case when count(late_momentum_per_vol_30m) over peers >= 5 then late_momentum_per_vol_30m - avg(late_momentum_per_vol_30m) over peers end",
+      "hypothesis": "Continuation per unit of trailing volatility, after demeaning within the contemporaneous sector"
+    }
+  ],
+  "diagnostics": {
+    "signal_last_bar_end": "14:29",
+    "entry_bar_end": "14:36",
+    "next_session_exit_bar_end": "09:35",
+    "min_symbols": 20,
+    "quintile_fraction": 0.2,
+    "min_sector_peers": 5,
+    "nw_lag_sessions": 5,
+    "min_inference_sessions": 30,
+    "two_sided": true,
+    "net_label_initial_notional_cny": 8000.0,
+    "net_label_minimum_commission_cny": 5.0,
+    "net_label_commission_rate": 0.0003,
+    "net_label_slippage_bps_per_side": 5.0,
+    "net_label_sell_tax_pre_2023_08_28": 0.001,
+    "net_label_sell_tax_from_2023_08_28": 0.0005,
+    "correction": "Holm per period across all factor × metric hypotheses"
+  },
+  "definition_sha256": "e8461208f18854b2aa38a3e36da1a9c671b74ba6069ec965b28ce89d30905e61"
+}
