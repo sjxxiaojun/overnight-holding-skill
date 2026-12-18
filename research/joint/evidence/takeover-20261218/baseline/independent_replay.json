@@ -1,0 +1,39 @@
+{
+  "kind": "replay of original 120-stock universe from raw source data, compared with frozen account blobs",
+  "commit": "b16e6aea3ca194b83376ef36157c5e8dc33d438f",
+  "annual_accounts_checked": 882,
+  "numeric_and_field_mismatches": 0,
+  "first_10_mismatches": [],
+  "panel_sha256_replay": "2e47fe68d78379f990501ce535d04e545c457a96d6746703242d981add8a57e5",
+  "panel_sha256_published": "2e47fe68d78379f990501ce535d04e545c457a96d6746703242d981add8a57e5",
+  "raw_ledger_hashes": {
+    "equity_audit.csv": {
+      "this": "400f5158443bdf0dcbde225b6c9214788e179f62838f1696b3e9e1ec0fb8de3c",
+      "published": "400f5158443bdf0dcbde225b6c9214788e179f62838f1696b3e9e1ec0fb8de3c",
+      "identical": true
+    },
+    "orders.jsonl": {
+      "this": "24019c88c414a8069bcb7ad160d64bb78e97f3444b54ce9716660ca823a687bb",
+      "published": "24019c88c414a8069bcb7ad160d64bb78e97f3444b54ce9716660ca823a687bb",
+      "identical": true
+    },
+    "signals.jsonl": {
+      "this": "d8018b987a4ac381b8d6f4fff309dabca2957f31b9195db0060d69ea28ccea9d",
+      "published": "d8018b987a4ac381b8d6f4fff309dabca2957f31b9195db0060d69ea28ccea9d",
+      "identical": true
+    },
+    "frozen_entries.jsonl": {
+      "this": "34596b13420f85b37de5f1a03884928f0c575cedf3c61d059caee4433f197312",
+      "published": "34596b13420f85b37de5f1a03884928f0c575cedf3c61d059caee4433f197312",
+      "identical": true
+    },
+    "portfolio_results.json": {
+      "this": "4ee473a454f9c8b835eb15e8400ac246e377545dbf970f8f7a65de7da49330c6",
+      "published": "4ee473a454f9c8b835eb15e8400ac246e377545dbf970f8f7a65de7da49330c6",
+      "identical": true
+    }
+  },
+  "calendar_digest_same": true,
+  "protocol_digest_same": true,
+  "year_coverage_same": true
+}

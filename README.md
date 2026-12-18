@@ -70,3 +70,7 @@ python overnight_engine.py import-legacy --ledger runs/research.sqlite3 --file s
 全部结果属于研究和模拟。分钟 OHLC 无法重建委托排队、精确盘中顺序和真实成交。没有独立样本结果前，不应将候选评分解释为盈利概率。
 
 用户私人交易数据、账本、原始行情和本地研究输出不提交到 Git。旧公开站仍是历史版本，不能把旧 JS 策略产生的信号当作 V4。
+
+## 研究归档
+
+[隔夜持股 V4.0–V4.2：源码、回测与复核入口](docs/V4-ARCHIVE.md)。独立归档，不改线上默认策略。

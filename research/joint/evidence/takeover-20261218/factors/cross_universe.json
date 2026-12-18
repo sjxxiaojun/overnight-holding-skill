@@ -1,0 +1,77 @@
+{
+  "periods_read": {
+    "original": [
+      "development_2020_22",
+      "historical_validation_2023_24",
+      "exposed_2025_26"
+    ],
+    "broad": [
+      "development_2020_22",
+      "historical_validation_2023_24",
+      "exposed_2025_26"
+    ]
+  },
+  "scopes": {
+    "original:development_2020_22": {
+      "signif_5pct_within_period_ic": 42,
+      "signif_5pct_within_period_spread": 19,
+      "factors_highest_quintile_net_above_zero": 0,
+      "factors_lowest_quintile_net_above_zero": 0
+    },
+    "original:historical_validation_2023_24": {
+      "signif_5pct_within_period_ic": 37,
+      "signif_5pct_within_period_spread": 21,
+      "factors_highest_quintile_net_above_zero": 0,
+      "factors_lowest_quintile_net_above_zero": 0
+    },
+    "original:exposed_2025_26": {
+      "signif_5pct_within_period_ic": 21,
+      "signif_5pct_within_period_spread": 4,
+      "factors_highest_quintile_net_above_zero": 0,
+      "factors_lowest_quintile_net_above_zero": 0
+    },
+    "broad:development_2020_22": {
+      "signif_5pct_within_period_ic": 70,
+      "signif_5pct_within_period_spread": 45,
+      "factors_highest_quintile_net_above_zero": 0,
+      "factors_lowest_quintile_net_above_zero": 0
+    },
+    "broad:historical_validation_2023_24": {
+      "signif_5pct_within_period_ic": 61,
+      "signif_5pct_within_period_spread": 48,
+      "factors_highest_quintile_net_above_zero": 0,
+      "factors_lowest_quintile_net_above_zero": 0
+    },
+    "broad:exposed_2025_26": {
+      "signif_5pct_within_period_ic": 57,
+      "signif_5pct_within_period_spread": 20,
+      "factors_highest_quintile_net_above_zero": 0,
+      "factors_lowest_quintile_net_above_zero": 0
+    }
+  },
+  "same_sign_Holm_within_all_six_cells": {
+    "ic": [
+      "daily_relative_amount",
+      "low_intraday_amplitude",
+      "late_low_range_15m",
+      "late_low_volatility_30m",
+      "sector_neutral__low_intraday_amplitude",
+      "sector_neutral__low_daily_volatility",
+      "sector_neutral__late_low_range_5m",
+      "sector_neutral__late_low_volatility_5m",
+      "sector_neutral__late_low_range_15m",
+      "sector_neutral__late_low_volatility_15m",
+      "sector_neutral__late_low_range_30m",
+      "sector_neutral__late_low_volatility_30m"
+    ],
+    "spread": [
+      "sector_neutral__late_low_range_30m"
+    ]
+  },
+  "interpretation": "Predeclared factors, within-window families; six cells share dates, instruments and/or sector grouping approximations. Descriptive intersection, NOT another independent test or future period. Sector-group definition differs across baskets. Confidence is not familywise across windows/universes; do not promote from counts.",
+  "primary_two_year_replay_vs_all_years_v4_1": {
+    "numeric_max_scaled_absolute_error": 3.3306690738754696e-15,
+    "exceptions": [],
+    "n_exceptions": 0
+  }
+}

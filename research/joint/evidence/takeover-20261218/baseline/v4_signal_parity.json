@@ -1,0 +1,39 @@
+{
+  "panel_sha256": "2e47fe68d78379f990501ce535d04e545c457a96d6746703242d981add8a57e5",
+  "comparison": [
+    "status",
+    "ordered_symbols",
+    "scores",
+    "score_components",
+    "cooling",
+    "trigger_prices"
+  ],
+  "yearly_history_reset": true,
+  "periods": {
+    "2025": {
+      "first_signal_session": "2025-01-02",
+      "last_signal_session": "2025-12-30",
+      "evaluated_sessions": 242,
+      "matched_sessions": 242,
+      "status_counts": {
+        "RISK_OFF": 45,
+        "SIGNAL": 196,
+        "NO_SETUP": 1
+      },
+      "picks": 896,
+      "mismatches": []
+    },
+    "2026": {
+      "first_signal_session": "2026-01-05",
+      "last_signal_session": "2026-08-05",
+      "evaluated_sessions": 142,
+      "matched_sessions": 142,
+      "status_counts": {
+        "SIGNAL": 97,
+        "RISK_OFF": 45
+      },
+      "picks": 425,
+      "mismatches": []
+    }
+  }
+}

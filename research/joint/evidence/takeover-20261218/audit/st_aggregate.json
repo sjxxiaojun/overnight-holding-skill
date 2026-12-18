@@ -1,0 +1,19 @@
+{
+  "flag_interpretation": "Daily historical records do not establish publication timestamp. Compare yesterday versus same-day values to weigh the approximation. A before-open notice/effective-event table is needed to resolve point-in-time.",
+  "provider_revision": "aca15d635487af438d73de9f90e82666900d7399",
+  "raw_sha256": "e94d2590d8d408d99b20cac2add32422325bd459cf553e192a9ba12bbc7c9e63",
+  "original": {
+    "entered_st": 1,
+    "exited_st": 1,
+    "instrument_count": 1,
+    "2023_24_entered_st": 1,
+    "2023_24_exited_st": 0
+  },
+  "broad": {
+    "entered_st": 52,
+    "exited_st": 39,
+    "instrument_count": 61,
+    "2023_24_entered_st": 21,
+    "2023_24_exited_st": 11
+  }
+}

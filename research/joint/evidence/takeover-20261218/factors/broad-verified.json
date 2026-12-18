@@ -1,0 +1,245 @@
+{
+  "head": "b16e6aea3ca194b83376ef36157c5e8dc33d438f",
+  "actual_start_end": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "output_sha256": "f6f1e85323f519a379bf9c80eb8e14fb2481a99cf0a1cf464498a36879c492fb",
+  "summary": [
+    {
+      "window": "development_2020_22",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 685407,
+      "labeled_rows": 682088,
+      "sessions": 725,
+      "any_eligible": 725,
+      "signif_rank_ic": 70,
+      "signif_net_quintile_spread": 45,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -29.377068003420085,
+        "spread_bp": 20.365766863415548,
+        "p_holm": 1.4206793345549203e-28
+      }
+    },
+    {
+      "window": "historical_validation_2023_24",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 448241,
+      "labeled_rows": 447125,
+      "sessions": 482,
+      "any_eligible": 482,
+      "signif_rank_ic": 61,
+      "signif_net_quintile_spread": 48,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -18.30946937411974,
+        "spread_bp": 28.033765031738877,
+        "p_holm": 7.293554568503295e-18
+      }
+    },
+    {
+      "window": "exposed_2025_26",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 353537,
+      "labeled_rows": 353134,
+      "sessions": 384,
+      "any_eligible": 384,
+      "signif_rank_ic": 57,
+      "signif_net_quintile_spread": 20,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -22.33150513325764,
+        "spread_bp": 13.01778791098526,
+        "p_holm": 0.0015571104533294994
+      }
+    },
+    {
+      "window": "2020",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 235338,
+      "labeled_rows": 234326,
+      "sessions": 242,
+      "any_eligible": 242,
+      "signif_rank_ic": 30,
+      "signif_net_quintile_spread": 22,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -29.678899413951047,
+        "spread_bp": 23.744322320199185,
+        "p_holm": 2.0106145121537946e-07
+      }
+    },
+    {
+      "window": "2021",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 226669,
+      "labeled_rows": 225184,
+      "sessions": 242,
+      "any_eligible": 242,
+      "signif_rank_ic": 42,
+      "signif_net_quintile_spread": 20,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -28.841483202972857,
+        "spread_bp": 18.737454896158088,
+        "p_holm": 8.121513025647919e-12
+      }
+    },
+    {
+      "window": "2022",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 223400,
+      "labeled_rows": 222578,
+      "sessions": 241,
+      "any_eligible": 241,
+      "signif_rank_ic": 58,
+      "signif_net_quintile_spread": 31,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -29.61179132441485,
+        "spread_bp": 18.608260952770994,
+        "p_holm": 2.8541694408398373e-11
+      }
+    },
+    {
+      "window": "2023",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 224799,
+      "labeled_rows": 224258,
+      "sessions": 241,
+      "any_eligible": 241,
+      "signif_rank_ic": 61,
+      "signif_net_quintile_spread": 34,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -25.844658295124464,
+        "spread_bp": 17.007420129335603,
+        "p_holm": 9.434455308185172e-10
+      }
+    },
+    {
+      "window": "2024",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 223442,
+      "labeled_rows": 222867,
+      "sessions": 241,
+      "any_eligible": 241,
+      "signif_rank_ic": 47,
+      "signif_net_quintile_spread": 41,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -10.774280453115015,
+        "spread_bp": 39.060109934142154,
+        "p_holm": 1.4606111736365311e-12
+      }
+    },
+    {
+      "window": "2025",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 223074,
+      "labeled_rows": 222796,
+      "sessions": 242,
+      "any_eligible": 242,
+      "signif_rank_ic": 58,
+      "signif_net_quintile_spread": 19,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -19.52319219453448,
+        "spread_bp": 17.454755455701523,
+        "p_holm": 3.218247189009915e-06
+      }
+    },
+    {
+      "window": "2026",
+      "declared_scope": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "eligible_rows": 130463,
+      "labeled_rows": 130338,
+      "sessions": 142,
+      "any_eligible": 142,
+      "signif_rank_ic": 7,
+      "signif_net_quintile_spread": 0,
+      "preflagged_original_30m_low_range": {
+        "net_top_bp": -27.117503240095708,
+        "spread_bp": 5.456195334778673,
+        "p_holm": 1.0
+      }
+    }
+  ]
+}

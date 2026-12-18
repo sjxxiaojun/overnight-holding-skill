@@ -1,0 +1,68 @@
+{
+  "scope": "Official pinned market-data vendor/equity/ledger audits, no order submission. Portfolio count sums multiple hypothetical strategies, costs and capital modes; not counts of distinct baseline trades.",
+  "years": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "portfolio_checks": {
+    "account_trials": 882,
+    "buy_legs": 455691,
+    "corporate_action_proxy_legs": 1507,
+    "equity_rows": 201348,
+    "orders": 563556,
+    "scan_blocked_rows": 17136,
+    "sell_legs": 455691,
+    "verified_vendor_minutes": 54629
+  },
+  "source_checks": {
+    "universe": "broad",
+    "sample_codes": [
+      "002850",
+      "002415",
+      "600572",
+      "688098",
+      "600845",
+      "002291",
+      "300448",
+      "002596",
+      "300748",
+      "603605",
+      "002384",
+      "300244"
+    ],
+    "coverage": {
+      "invalid_benchmark_sessions_by_year": {
+        "2020": 83,
+        "2021": 46,
+        "2022": 5,
+        "2023": 1
+      },
+      "below_90pct_sessions_by_year": {
+        "2020": 1,
+        "2025": 1
+      }
+    },
+    "checked": {
+      "benchmark_days": 1598,
+      "valid_benchmark_days": 1463,
+      "independently_ranked_broad_constituents": 1000,
+      "roster_ranking_sessions": 60,
+      "complete_stock_prefixes": 574,
+      "sampled_stock_days": 577,
+      "sampled_in_2020": 80,
+      "stock_prior_minute_amount_checks": 529,
+      "sampled_in_2021": 82,
+      "sampled_in_2022": 82,
+      "sampled_in_2023": 83,
+      "sampled_in_2024": 85,
+      "sampled_in_2025": 85,
+      "sampled_in_2026": 80
+    }
+  },
+  "all_years_complete": true
+}

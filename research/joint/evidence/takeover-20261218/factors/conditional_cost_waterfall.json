@@ -1,0 +1,167 @@
+{
+  "factor": "sector_neutral__late_low_range_30m",
+  "results": [
+    {
+      "period": "development_2020_22",
+      "days": 725,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 5.1669151767652695,
+        "post_slippage_top": -4.833251654994548,
+        "post_slippage_fees_top": -17.322425139282476,
+        "fully_net_top": -27.311348810333083,
+        "gross_low": -6.399650097963137,
+        "fully_net_low": -38.8475881461045,
+        "equal_name_gross": 1.2519350817245556,
+        "equal_name_net": -31.216064367495868
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 0.0
+    },
+    {
+      "period": "historical_validation_2023_24",
+      "days": 482,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 11.841873037746746,
+        "post_slippage_top": 1.8350345839369888,
+        "post_slippage_fees_top": -10.658303976077974,
+        "fully_net_top": -17.28408168145983,
+        "gross_low": -9.632776264797032,
+        "fully_net_low": -38.711128728605985,
+        "equal_name_gross": 1.6107149005295358,
+        "equal_name_net": -27.49177556565876
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 0.0
+    },
+    {
+      "period": "exposed_2025_26",
+      "days": 384,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 7.8057690224754595,
+        "post_slippage_top": -2.197035344362518,
+        "post_slippage_fees_top": -14.687855434715821,
+        "fully_net_top": -19.68363455509286,
+        "gross_low": -7.773760463688351,
+        "fully_net_low": -35.23009378175435,
+        "equal_name_gross": 2.214943987205666,
+        "equal_name_net": -25.26259209237996
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 0.0
+    },
+    {
+      "period": "2020",
+      "days": 242,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 9.799954042056058,
+        "post_slippage_top": -0.20484351320729383,
+        "post_slippage_fees_top": -12.6969079457412,
+        "fully_net_top": -22.69045713398535,
+        "gross_low": -7.4631565203527375,
+        "fully_net_low": -39.90830620132719,
+        "equal_name_gross": 2.516410275750018,
+        "equal_name_net": -29.954904453040072
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 3.552713678800501e-15
+    },
+    {
+      "period": "2021",
+      "days": 242,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 6.679671102528359,
+        "post_slippage_top": -3.3220077291572685,
+        "post_slippage_fees_top": -15.812125150937913,
+        "fully_net_top": -25.802559121976863,
+        "gross_low": -6.017300226214706,
+        "fully_net_low": -38.466240742988326,
+        "equal_name_gross": 2.0473446301594054,
+        "equal_name_net": -30.42274027319876
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 0.0
+    },
+    {
+      "period": "2022",
+      "days": 241,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": -1.004380837488001,
+        "post_slippage_top": -10.998379457339519,
+        "post_slippage_fees_top": -23.483702143499798,
+        "fully_net_top": -33.466464537546194,
+        "gross_low": -5.715667171593168,
+        "fully_net_low": -38.16539852863653,
+        "equal_name_gross": -0.8164969003310282,
+        "equal_name_net": -33.2790732061606
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 0.0
+    },
+    {
+      "period": "2023",
+      "days": 241,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 12.060649747828675,
+        "post_slippage_top": 2.0535926266425135,
+        "post_slippage_fees_top": -10.439882446828227,
+        "fully_net_top": -18.693753172250226,
+        "gross_low": -0.7204862239316702,
+        "fully_net_low": -31.443721802494256,
+        "equal_name_gross": 2.090662046352347,
+        "equal_name_net": -28.639084158952947
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 0.0
+    },
+    {
+      "period": "2024",
+      "days": 241,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 11.62309632766482,
+        "post_slippage_top": 1.6164765412314643,
+        "post_slippage_fees_top": -10.876725505327723,
+        "fully_net_top": -15.874410190669442,
+        "gross_low": -18.54506630566239,
+        "fully_net_low": -45.97853565471772,
+        "equal_name_gross": 1.1307677547067234,
+        "equal_name_net": -26.34446697236457
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 1.7763568394002505e-15
+    },
+    {
+      "period": "2025",
+      "days": 242,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 12.075083998619405,
+        "post_slippage_top": 2.0680124503959814,
+        "post_slippage_fees_top": -10.425471629835375,
+        "fully_net_top": -15.423381942114855,
+        "gross_low": -8.134746918173123,
+        "fully_net_low": -35.59031397973971,
+        "equal_name_gross": 4.2285494359458236,
+        "equal_name_net": -23.253260871226985
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 1.7763568394002505e-15
+    },
+    {
+      "period": "2026",
+      "days": 142,
+      "trading_domain": "conditional hypothetical CNY8000 per name, not lot/queue checked",
+      "means_bp": {
+        "gross_top": 0.5298942039766178,
+        "post_slippage_top": -9.465637924162209,
+        "post_slippage_fees_top": -21.95191797542757,
+        "fully_net_top": -26.94406506453426,
+        "gross_low": -7.158558196186133,
+        "fully_net_low": -34.61619738800465,
+        "equal_name_gross": -1.216693467689535,
+        "equal_name_net": -28.68694530026039
+      },
+      "verified_vs_frozen_top_bps_abs_delta": 7.105427357601002e-15
+    }
+  ],
+  "exceptions_to_frozen_top": [],
+  "note": "Descriptive waterfall on fixed membership, not out-of-sample strategy selection, executable trade forecasts or positive performance. No additional fitted parameters."
+}

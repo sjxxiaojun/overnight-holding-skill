@@ -1,0 +1,666 @@
+{
+  "fixed_entry_exits": {
+    "broad": {
+      "full_calendar_primary": {
+        "development_context": {
+          "estimand": "mean paired daily net return difference",
+          "familywise_method": "bootstrap_bonferroni",
+          "family_error_rate": 0.05,
+          "family_size": 9,
+          "sessions": 728,
+          "included_sessions": 728,
+          "excluded_sessions": 0,
+          "restriction": null,
+          "bootstrap_strata": {
+            "2020": 243,
+            "2021": 243,
+            "2022": 242
+          },
+          "block_sessions": 5,
+          "repetitions": 10000,
+          "seed": 41742,
+          "comparisons": {
+            "open_0930": {
+              "strategy": "open_0930",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            },
+            "time_0935": {
+              "strategy": "time_0935",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            },
+            "time_0945": {
+              "strategy": "time_0945",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            },
+            "time_1000": {
+              "strategy": "time_1000",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            },
+            "time_1030": {
+              "strategy": "time_1030",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            },
+            "fixed_bracket": {
+              "strategy": "fixed_bracket",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            },
+            "trailing_stop": {
+              "strategy": "trailing_stop",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            },
+            "opening_strength": {
+              "strategy": "opening_strength",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            },
+            "sector_breadth": {
+              "strategy": "sector_breadth",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "status": "missing_paired_returns"
+            }
+          }
+        },
+        "primary_historical_validation": {
+          "estimand": "mean paired daily net return difference",
+          "familywise_method": "bootstrap_bonferroni",
+          "family_error_rate": 0.05,
+          "family_size": 9,
+          "sessions": 484,
+          "included_sessions": 484,
+          "excluded_sessions": 0,
+          "restriction": null,
+          "bootstrap_strata": {
+            "2023": 242,
+            "2024": 242
+          },
+          "block_sessions": 5,
+          "repetitions": 10000,
+          "seed": 41742,
+          "comparisons": {
+            "open_0930": {
+              "strategy": "open_0930",
+              "control": "legacy_0935_label",
+              "paired_sessions": 479,
+              "status": "missing_paired_returns"
+            },
+            "time_0935": {
+              "strategy": "time_0935",
+              "control": "legacy_0935_label",
+              "paired_sessions": 479,
+              "status": "missing_paired_returns"
+            },
+            "time_0945": {
+              "strategy": "time_0945",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "status": "missing_paired_returns"
+            },
+            "time_1000": {
+              "strategy": "time_1000",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "status": "missing_paired_returns"
+            },
+            "time_1030": {
+              "strategy": "time_1030",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "status": "missing_paired_returns"
+            },
+            "fixed_bracket": {
+              "strategy": "fixed_bracket",
+              "control": "legacy_0935_label",
+              "paired_sessions": 479,
+              "status": "missing_paired_returns"
+            },
+            "trailing_stop": {
+              "strategy": "trailing_stop",
+              "control": "legacy_0935_label",
+              "paired_sessions": 479,
+              "status": "missing_paired_returns"
+            },
+            "opening_strength": {
+              "strategy": "opening_strength",
+              "control": "legacy_0935_label",
+              "paired_sessions": 479,
+              "status": "missing_paired_returns"
+            },
+            "sector_breadth": {
+              "strategy": "sector_breadth",
+              "control": "legacy_0935_label",
+              "paired_sessions": 479,
+              "status": "missing_paired_returns"
+            }
+          }
+        },
+        "already_exposed": {
+          "estimand": "mean paired daily net return difference",
+          "familywise_method": "bootstrap_bonferroni",
+          "family_error_rate": 0.05,
+          "family_size": 9,
+          "sessions": 386,
+          "included_sessions": 386,
+          "excluded_sessions": 0,
+          "restriction": null,
+          "bootstrap_strata": {
+            "2025": 243,
+            "2026": 143
+          },
+          "block_sessions": 5,
+          "repetitions": 10000,
+          "seed": 41742,
+          "comparisons": {
+            "open_0930": {
+              "strategy": "open_0930",
+              "control": "legacy_0935_label",
+              "paired_sessions": 381,
+              "status": "missing_paired_returns"
+            },
+            "time_0935": {
+              "strategy": "time_0935",
+              "control": "legacy_0935_label",
+              "paired_sessions": 381,
+              "status": "missing_paired_returns"
+            },
+            "time_0945": {
+              "strategy": "time_0945",
+              "control": "legacy_0935_label",
+              "paired_sessions": 381,
+              "status": "missing_paired_returns"
+            },
+            "time_1000": {
+              "strategy": "time_1000",
+              "control": "legacy_0935_label",
+              "paired_sessions": 381,
+              "status": "missing_paired_returns"
+            },
+            "time_1030": {
+              "strategy": "time_1030",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "status": "missing_paired_returns"
+            },
+            "fixed_bracket": {
+              "strategy": "fixed_bracket",
+              "control": "legacy_0935_label",
+              "paired_sessions": 381,
+              "status": "missing_paired_returns"
+            },
+            "trailing_stop": {
+              "strategy": "trailing_stop",
+              "control": "legacy_0935_label",
+              "paired_sessions": 381,
+              "status": "missing_paired_returns"
+            },
+            "opening_strength": {
+              "strategy": "opening_strength",
+              "control": "legacy_0935_label",
+              "paired_sessions": 381,
+              "status": "missing_paired_returns"
+            },
+            "sector_breadth": {
+              "strategy": "sector_breadth",
+              "control": "legacy_0935_label",
+              "paired_sessions": 381,
+              "status": "missing_paired_returns"
+            }
+          }
+        }
+      },
+      "complete_case_secondary": {
+        "development_context": {
+          "estimand": "mean paired daily net return difference",
+          "familywise_method": "bootstrap_max_t",
+          "family_error_rate": 0.05,
+          "family_size": 9,
+          "sessions": 728,
+          "included_sessions": 588,
+          "excluded_sessions": 140,
+          "restriction": "observed_complete_case_descriptive",
+          "bootstrap_strata": {
+            "2020": 243,
+            "2021": 243,
+            "2022": 242
+          },
+          "block_sessions": 5,
+          "repetitions": 10000,
+          "seed": 41742,
+          "comparisons": {
+            "open_0930": {
+              "strategy": "open_0930",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": -6.731139455782485e-05,
+              "sessions_with_nonzero_difference": 379,
+              "bootstrap_se": 5.335392316564302e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00021108887306783093,
+                7.646608395218122e-05
+              ],
+              "familywise_p": 0.7733226677332267
+            },
+            "time_0935": {
+              "strategy": "time_0935",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": -3.482823129251889e-05,
+              "sessions_with_nonzero_difference": 376,
+              "bootstrap_se": 1.9652224333679065e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -8.77867973015665e-05,
+                1.8130334716528722e-05
+              ],
+              "familywise_p": 0.39506049395060494
+            },
+            "time_0945": {
+              "strategy": "time_0945",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": -2.259336734693912e-05,
+              "sessions_with_nonzero_difference": 378,
+              "bootstrap_se": 5.0655157901873883e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00015909824729825134,
+                0.00011391151260437311
+              ],
+              "familywise_p": 0.9995000499950005
+            },
+            "time_1000": {
+              "strategy": "time_1000",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": 4.641683673469318e-05,
+              "sessions_with_nonzero_difference": 379,
+              "bootstrap_se": 7.420288190382581e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00015354415254786982,
+                0.0002463778260172562
+              ],
+              "familywise_p": 0.9949005099490051
+            },
+            "time_1030": {
+              "strategy": "time_1030",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": 2.11229591836711e-05,
+              "sessions_with_nonzero_difference": 380,
+              "bootstrap_se": 9.046700112039196e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.0002226663732159324,
+                0.0002649122915832746
+              ],
+              "familywise_p": 1.0
+            },
+            "fixed_bracket": {
+              "strategy": "fixed_bracket",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": -6.175051020408402e-05,
+              "sessions_with_nonzero_difference": 379,
+              "bootstrap_se": 6.652034372028695e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.0002410086925879531,
+                0.00011750767217978507
+              ],
+              "familywise_p": 0.9408059194080592
+            },
+            "trailing_stop": {
+              "strategy": "trailing_stop",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": -0.00013388775510204322,
+              "sessions_with_nonzero_difference": 378,
+              "bootstrap_se": 4.056445962189873e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.0002432003487317691,
+                -2.457516147231733e-05
+              ],
+              "familywise_p": 0.007699230076992301
+            },
+            "opening_strength": {
+              "strategy": "opening_strength",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": -3.2381292517007314e-05,
+              "sessions_with_nonzero_difference": 378,
+              "bootstrap_se": 4.2325810815964356e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00014644035310600674,
+                8.167776807199213e-05
+              ],
+              "familywise_p": 0.9813018698130187
+            },
+            "sector_breadth": {
+              "strategy": "sector_breadth",
+              "control": "legacy_0935_label",
+              "paired_sessions": 588,
+              "mean_daily_difference": 5.574149659862574e-06,
+              "sessions_with_nonzero_difference": 377,
+              "bootstrap_se": 4.6407761355307885e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00011948489970460706,
+                0.0001306331990243322
+              ],
+              "familywise_p": 1.0
+            }
+          }
+        },
+        "primary_historical_validation": {
+          "estimand": "mean paired daily net return difference",
+          "familywise_method": "bootstrap_max_t",
+          "family_error_rate": 0.05,
+          "family_size": 9,
+          "sessions": 484,
+          "included_sessions": 478,
+          "excluded_sessions": 6,
+          "restriction": "observed_complete_case_descriptive",
+          "bootstrap_strata": {
+            "2023": 242,
+            "2024": 242
+          },
+          "block_sessions": 5,
+          "repetitions": 10000,
+          "seed": 41742,
+          "comparisons": {
+            "open_0930": {
+              "strategy": "open_0930",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": -0.0001513757322175705,
+              "sessions_with_nonzero_difference": 299,
+              "bootstrap_se": 6.313485055208904e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00032054853556485,
+                1.779707112970898e-05
+              ],
+              "familywise_p": 0.10778922107789221
+            },
+            "time_0935": {
+              "strategy": "time_0935",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": 2.884623430962261e-05,
+              "sessions_with_nonzero_difference": 294,
+              "bootstrap_se": 1.9930861153529515e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -2.4559446150270617e-05,
+                8.225191476951584e-05
+              ],
+              "familywise_p": 0.631036896310369
+            },
+            "time_0945": {
+              "strategy": "time_0945",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": 0.00013305983263598513,
+              "sessions_with_nonzero_difference": 297,
+              "bootstrap_se": 6.026504801315739e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -2.8423199747733513e-05,
+                0.0002945428650197038
+              ],
+              "familywise_p": 0.1695830416958304
+            },
+            "time_1000": {
+              "strategy": "time_1000",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": 0.00024804351464435506,
+              "sessions_with_nonzero_difference": 299,
+              "bootstrap_se": 8.335166401470667e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                2.4698808167309197e-05,
+                0.0004713882211214009
+              ],
+              "familywise_p": 0.023297670232976703
+            },
+            "time_1030": {
+              "strategy": "time_1030",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": 0.00028585230125523204,
+              "sessions_with_nonzero_difference": 299,
+              "bootstrap_se": 9.545099700040738e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                3.008686261640758e-05,
+                0.0005416177398940565
+              ],
+              "familywise_p": 0.0217978202179782
+            },
+            "fixed_bracket": {
+              "strategy": "fixed_bracket",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": 0.00014845606694560983,
+              "sessions_with_nonzero_difference": 299,
+              "bootstrap_se": 6.779468063850685e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -3.32029704221478e-05,
+                0.0003301151043133675
+              ],
+              "familywise_p": 0.17748225177482252
+            },
+            "trailing_stop": {
+              "strategy": "trailing_stop",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": -5.799707112970418e-05,
+              "sessions_with_nonzero_difference": 299,
+              "bootstrap_se": 4.888994901679475e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00018899999041044156,
+                7.30058481510332e-05
+              ],
+              "familywise_p": 0.8133186681331867
+            },
+            "opening_strength": {
+              "strategy": "opening_strength",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": 0.00012781213389121673,
+              "sessions_with_nonzero_difference": 295,
+              "bootstrap_se": 5.055872875131589e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -7.662359225355566e-06,
+                0.00026328662700778906
+              ],
+              "familywise_p": 0.07779222077792221
+            },
+            "sector_breadth": {
+              "strategy": "sector_breadth",
+              "control": "legacy_0935_label",
+              "paired_sessions": 478,
+              "mean_daily_difference": 0.00010063368200836903,
+              "sessions_with_nonzero_difference": 296,
+              "bootstrap_se": 4.86222596514703e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -2.965195101981233e-05,
+                0.0002309193150365504
+              ],
+              "familywise_p": 0.22857714228577142
+            }
+          }
+        },
+        "already_exposed": {
+          "estimand": "mean paired daily net return difference",
+          "familywise_method": "bootstrap_max_t",
+          "family_error_rate": 0.05,
+          "family_size": 9,
+          "sessions": 386,
+          "included_sessions": 380,
+          "excluded_sessions": 6,
+          "restriction": "observed_complete_case_descriptive",
+          "bootstrap_strata": {
+            "2025": 243,
+            "2026": 143
+          },
+          "block_sessions": 5,
+          "repetitions": 10000,
+          "seed": 41742,
+          "comparisons": {
+            "open_0930": {
+              "strategy": "open_0930",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": -6.0446842105264986e-05,
+              "sessions_with_nonzero_difference": 280,
+              "bootstrap_se": 7.57208674525175e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.0002631602709806925,
+                0.00014226658677016254
+              ],
+              "familywise_p": 0.9674032596740326
+            },
+            "time_0935": {
+              "strategy": "time_0935",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": 1.8648157894734483e-05,
+              "sessions_with_nonzero_difference": 278,
+              "bootstrap_se": 2.8776943266364686e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -5.839101292216673e-05,
+                9.568732871163569e-05
+              ],
+              "familywise_p": 0.9904009599040096
+            },
+            "time_0945": {
+              "strategy": "time_0945",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": 0.00010754894736841792,
+              "sessions_with_nonzero_difference": 279,
+              "bootstrap_se": 7.934098881171004e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00010485596073005558,
+                0.00031995385546689143
+              ],
+              "familywise_p": 0.6811318868113189
+            },
+            "time_1000": {
+              "strategy": "time_1000",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": 0.00022875342105262844,
+              "sessions_with_nonzero_difference": 279,
+              "bootstrap_se": 0.00010573545958992873,
+              "status": "estimated",
+              "familywise_ci": [
+                -5.431250632378912e-05,
+                0.000511819348429046
+              ],
+              "familywise_p": 0.17478252174782521
+            },
+            "time_1030": {
+              "strategy": "time_1030",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": 0.0002986376315789432,
+              "sessions_with_nonzero_difference": 281,
+              "bootstrap_se": 0.00012561705996820514,
+              "status": "estimated",
+              "familywise_ci": [
+                -3.7653615577899215e-05,
+                0.0006349288787357856
+              ],
+              "familywise_p": 0.10918908109189081
+            },
+            "fixed_bracket": {
+              "strategy": "fixed_bracket",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": 0.0002073607894736813,
+              "sessions_with_nonzero_difference": 281,
+              "bootstrap_se": 8.86323937400996e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -2.9918273074818543e-05,
+                0.00044463985202218114
+              ],
+              "familywise_p": 0.11628837116288371
+            },
+            "trailing_stop": {
+              "strategy": "trailing_stop",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": 0.0001474518421052616,
+              "sessions_with_nonzero_difference": 281,
+              "bootstrap_se": 6.225079733207662e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -1.9200667327856608e-05,
+                0.00031410435153837984
+              ],
+              "familywise_p": 0.11088891110888911
+            },
+            "opening_strength": {
+              "strategy": "opening_strength",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": 5.179026315788976e-05,
+              "sessions_with_nonzero_difference": 279,
+              "bootstrap_se": 6.255554366472893e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00011567808708777463,
+                0.00021925861340355414
+              ],
+              "familywise_p": 0.9607039296070393
+            },
+            "sector_breadth": {
+              "strategy": "sector_breadth",
+              "control": "legacy_0935_label",
+              "paired_sessions": 380,
+              "mean_daily_difference": 5.915421052631424e-05,
+              "sessions_with_nonzero_difference": 279,
+              "bootstrap_se": 6.105474021690138e-05,
+              "status": "estimated",
+              "familywise_ci": [
+                -0.00010429631711360722,
+                0.0002226047381662357
+              ],
+              "familywise_p": 0.9137086291370863
+            }
+          }
+        }
+      }
+    }
+  }
+}

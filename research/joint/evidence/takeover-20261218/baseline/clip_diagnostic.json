@@ -1,0 +1,68 @@
+{
+  "basis": "Original 120; actual closed baseline 5bp compound fills reconstructed from raw market data. Buy/sell price clamp amount only, on fixed traded shares, adjusted for sell proceeds ratio. Not a simulated alternative account, and fees are not recomputed.",
+  "years": {
+    "2020": {
+      "fills": 300,
+      "buy_count": 153,
+      "sell_count": 92,
+      "buy_reduction": 702.0,
+      "sell_reduction": 446.0,
+      "fully_zero_buy_slippage": 93,
+      "fully_zero_sell_slippage": 73
+    },
+    "2021": {
+      "fills": 394,
+      "buy_count": 209,
+      "sell_count": 105,
+      "buy_reduction": 857.0,
+      "sell_reduction": 570.0,
+      "fully_zero_buy_slippage": 128,
+      "fully_zero_sell_slippage": 92
+    },
+    "2022": {
+      "fills": 407,
+      "buy_count": 223,
+      "sell_count": 110,
+      "buy_reduction": 995.0,
+      "sell_reduction": 514.0,
+      "fully_zero_buy_slippage": 151,
+      "fully_zero_sell_slippage": 89
+    },
+    "2023": {
+      "fills": 542,
+      "buy_count": 285,
+      "sell_count": 193,
+      "buy_reduction": 1270.0,
+      "sell_reduction": 1009.01,
+      "fully_zero_buy_slippage": 179,
+      "fully_zero_sell_slippage": 150
+    },
+    "2024": {
+      "fills": 448,
+      "buy_count": 250,
+      "sell_count": 122,
+      "buy_reduction": 1022.0,
+      "sell_reduction": 497.08,
+      "fully_zero_buy_slippage": 160,
+      "fully_zero_sell_slippage": 97
+    },
+    "2025": {
+      "fills": 624,
+      "buy_count": 378,
+      "sell_count": 213,
+      "buy_reduction": 1316.0,
+      "sell_reduction": 839.12,
+      "fully_zero_buy_slippage": 190,
+      "fully_zero_sell_slippage": 153
+    },
+    "2026": {
+      "fills": 273,
+      "buy_count": 158,
+      "sell_count": 81,
+      "buy_reduction": 519.0,
+      "sell_reduction": 327.0,
+      "fully_zero_buy_slippage": 75,
+      "fully_zero_sell_slippage": 66
+    }
+  }
+}

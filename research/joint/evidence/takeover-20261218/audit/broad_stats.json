@@ -1,0 +1,230 @@
+{
+  "rank": {
+    "n": 484,
+    "by_year": {
+      "2023": 242,
+      "2024": 242
+    },
+    "family": 11,
+    "tests": {
+      "baseline_v4_vs_neutral_matched": {
+        "mean_bp": 0.565302282636894,
+        "ci_bp": [
+          -2.2744581177540315,
+          3.4050626830278197
+        ],
+        "familywise_p": 0.9996000399960004
+      },
+      "no_sector_scoring": {
+        "mean_bp": -0.4177280069929527,
+        "ci_bp": [
+          -0.9745961063190828,
+          0.1391400923331774
+        ],
+        "familywise_p": 0.28057194280571945
+      },
+      "no_relative_strength": {
+        "mean_bp": 0.5298289219540167,
+        "ci_bp": [
+          -0.7782594564037554,
+          1.8379173003117888
+        ],
+        "familywise_p": 0.9254074592540746
+      },
+      "no_rising_lows": {
+        "mean_bp": 0.42024472693944837,
+        "ci_bp": [
+          -1.248475816115806,
+          2.088965269994703
+        ],
+        "familywise_p": 0.9976002399760024
+      },
+      "no_amount": {
+        "mean_bp": 0.3175202417622887,
+        "ci_bp": [
+          -1.3987741450099882,
+          2.0338146285345657
+        ],
+        "familywise_p": 0.9998000199980002
+      },
+      "no_trend": {
+        "mean_bp": -0.5499167926324424,
+        "ci_bp": [
+          -2.244153029706495,
+          1.1443194444416103
+        ],
+        "familywise_p": 0.9837016298370163
+      },
+      "no_cooling": {
+        "mean_bp": -0.18953864107846272,
+        "ci_bp": [
+          -0.9804306853162029,
+          0.6013534031592774
+        ],
+        "familywise_p": 0.9983001699830018
+      },
+      "no_risk_breaker": {
+        "mean_bp": -5.807418162560286,
+        "ci_bp": [
+          -8.373262693521582,
+          -3.2415736315989907
+        ],
+        "familywise_p": 9.999000099990002e-05
+      },
+      "alt_flow_vwap_rs_crowding": {
+        "mean_bp": 0.23655457783006015,
+        "ci_bp": [
+          -1.3120050988369012,
+          1.785114254497021
+        ],
+        "familywise_p": 1.0
+      },
+      "sparse_1": {
+        "mean_bp": 5.210629621826137,
+        "ci_bp": [
+          2.7035344157458527,
+          7.717724827906422
+        ],
+        "familywise_p": 9.999000099990002e-05
+      },
+      "sparse_2": {
+        "mean_bp": 4.065515123644685,
+        "ci_bp": [
+          1.9002755633619977,
+          6.230754683927372
+        ],
+        "familywise_p": 9.999000099990002e-05
+      }
+    }
+  },
+  "exit_5bp_complete_case_only": {
+    "n": 478,
+    "by_year": {
+      "2023": 238,
+      "2024": 240
+    },
+    "family": 9,
+    "tests": {
+      "open_0930": {
+        "mean_bp": -1.5137573221757323,
+        "ci_bp": [
+          -3.2054853556485363,
+          0.17797071129707165
+        ],
+        "familywise_p": 0.10778922107789221
+      },
+      "time_0935": {
+        "mean_bp": 0.2884623430962345,
+        "ci_bp": [
+          -0.24559446150270112,
+          0.8225191476951701
+        ],
+        "familywise_p": 0.631036896310369
+      },
+      "time_0945": {
+        "mean_bp": 1.3305983263598333,
+        "ci_bp": [
+          -0.284231997477369,
+          2.945428650197036
+        ],
+        "familywise_p": 0.1695830416958304
+      },
+      "time_1000": {
+        "mean_bp": 2.4804351464435155,
+        "ci_bp": [
+          0.24698808167303343,
+          4.713882211213997
+        ],
+        "familywise_p": 0.023297670232976703
+      },
+      "time_1030": {
+        "mean_bp": 2.8585230125523027,
+        "ci_bp": [
+          0.30086862616405574,
+          5.41617739894055
+        ],
+        "familywise_p": 0.0217978202179782
+      },
+      "fixed_bracket": {
+        "mean_bp": 1.484560669456067,
+        "ci_bp": [
+          -0.3320297042215119,
+          3.3011510431336455
+        ],
+        "familywise_p": 0.17748225177482252
+      },
+      "trailing_stop": {
+        "mean_bp": -0.5799707112970712,
+        "ci_bp": [
+          -1.8899999041044606,
+          0.7300584815103184
+        ],
+        "familywise_p": 0.8133186681331867
+      },
+      "opening_strength": {
+        "mean_bp": 1.2781213389121342,
+        "ci_bp": [
+          -0.07662359225359713,
+          2.6328662700778658
+        ],
+        "familywise_p": 0.07779222077792221
+      },
+      "sector_breadth": {
+        "mean_bp": 1.0063368200836824,
+        "ci_bp": [
+          -0.29651951019813144,
+          2.3091931503654965
+        ],
+        "familywise_p": 0.22857714228577142
+      }
+    }
+  },
+  "exit_5bp_primary_support": {
+    "open_0930": 479,
+    "time_0935": 479,
+    "time_0945": 478,
+    "time_1000": 478,
+    "time_1030": 478,
+    "fixed_bracket": 479,
+    "trailing_stop": 479,
+    "opening_strength": 479,
+    "sector_breadth": 479
+  },
+  "all_route_excluded_dates": {
+    "2023": [
+      "2023-04-13",
+      "2023-05-29",
+      "2023-06-06",
+      "2023-07-12"
+    ],
+    "2024": [
+      "2024-07-15",
+      "2024-12-24"
+    ]
+  },
+  "baseline_5bp_cash_reconciliation": {
+    "2023": {
+      "closes": 657,
+      "gross_price_and_adjustment_pnl_cny": -9000.94,
+      "modeled_fees_cny": 10157.28,
+      "net_pnl_cny": -19158.22,
+      "split_fees_cny": {
+        "commission": 6570.0,
+        "sell_tax": 3504.43,
+        "transfer_fee": 82.85
+      }
+    },
+    "2024": {
+      "closes": 544,
+      "gross_price_and_adjustment_pnl_cny": -4911.26,
+      "modeled_fees_cny": 7268.17,
+      "net_pnl_cny": -12179.43,
+      "split_fees_cny": {
+        "commission": 5440.0,
+        "sell_tax": 1757.6,
+        "transfer_fee": 70.57
+      }
+    }
+  },
+  "notes": "Raw 242,000 rows/year grid independently checked separately. Preselected nine exits and eleven rank comparisons; gross P&L includes cash proxy of corporate actions and modeled price slippage, before all explicit fees."
+}

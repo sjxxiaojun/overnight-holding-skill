@@ -1,0 +1,23 @@
+{
+  "verified_ready_receipts": 1000,
+  "source_scope": "1,000 source identities matched to the fixed upstream pins at ingestion; the full raw bytes are retained and rechecked only for the preselected 12 (plus original 120 cache as separately verified).",
+  "compacted_artifacts_rehashed": 3000,
+  "compacted_bytes_rehashed": 5089991628,
+  "12_raw_checksums_revalidated": 12,
+  "compact_manifest_sha256": "509fc5458c73370b010dc1ea820217cf07b0fe67cfc1a9956f95535dc0b8bc07",
+  "stock_source_bytes_represented": 10481164424,
+  "raw_audit_hashes": {
+    "002850": "e47bcd9f6d6f9286257f558f4a2b3c851f0b33538d5617b9a106a3a0c2b627a8",
+    "002415": "65437ad0f97824a06a3c742219c520238f1bb6269a605ea143011ec784538a80",
+    "600572": "09e1b2e089677e3660ba96419a47f70f7ced21fab58aca94068d14360d3e93c7",
+    "688098": "0be300c0949b0c23d18c873cfb30d485979a5114344e63972ecf7ac247bc854a",
+    "600845": "095d3ef6cdc82dfbd4a13cb422ca49fb880006e40992c7aee4ecee266f83b026",
+    "002291": "d7c7b9b42cd4251e359ac7296e3c82764cbf4e400c16966949a1849182e55cf7",
+    "300448": "93613b09f2fa33ea7042fdd20f62f193f99b081d497ec529b0b978cbff049978",
+    "002596": "7b66098db0b69348ba61c807b5bbfb0307b957f390a459833116c91574e4ecd8",
+    "300748": "f0d106f894d4e3ed783c5190ce26de51c4776c3ece8364b4fb0afbf583d0975f",
+    "603605": "e82f8d9a08a8ada9a7204200e5455a97ff3a1afcb48756cbddc659825219600e",
+    "002384": "f9dcc1b6340e8a00091fec06422728c278aa9f41e89e7ae9249ec95d97b637b6",
+    "300244": "b177c449cec02b459ac5e524ee14bd7d3bf69b66458c7681dbb5396cb478e3c1"
+  }
+}
