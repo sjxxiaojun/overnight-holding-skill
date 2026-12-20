@@ -6,19 +6,28 @@ venv/
 .venv/
 env/
 
+# Secrets & Environment
+.env
+.env.*
+
 # State & Personal Records (Strictly Desensitized)
 state.json
 *.jsonl
 *.log
 *.bak*
+*.tmp
 
-# Local Cache & Artifacts
+# Local Cache & Experiment Artifacts
+v4_cache/
 kline_cache/
-*.cache
 data/kline_cache/
-experiments/data/kline_cache/
-.DS_Store
+experiments*/
+research_runtime/
+*.cache
+.pytest_cache/
+.ruff_cache/
 
-# IDE & OS
+# OS & IDE
+.DS_Store
 .idea/
 .vscode/
