@@ -124,6 +124,17 @@ overnight-holding-skill/
 └── .gitignore            # 严格隔离 state.json、v4_cache/ 与任何私有环境文件
 ```
 
+
+### 3. 离线启动检查
+
+安装上述依赖后，运行：
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+这个检查在临时目录运行真实入口的 `--help`，阻止网络请求，并检查本地状态文件不被改写。它不运行扫描或验证行情。
+
 ---
 
 ## 🔒 隐私与数据隔离
